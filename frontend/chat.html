@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat | gram nova ai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>gram nova ai</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="chat.html" class="active"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+        <nav class="sidebar-menu">
+            <a href="schemes.html"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="farmer.html"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="village.html"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+        <nav class="sidebar-menu">
+            <a href="profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>AI Chat Assistant</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>🤖 gram nova ai Assistant</h1>
+                <p>गाँव, खेती, शिक्षा और सरकारी सेवाओं से जुड़े सवाल पूछें।</p>
+            </div>
+
+            <div class="chat-box">
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="card" style="background:#e9f5ed; margin-bottom:15px;">
+                        <strong>🌾 gram nova ai</strong>
+                        <p style="margin-top:10px; line-height:1.7;">
+                            नमस्ते! मैं gram nova ai हूँ।
+                            बताइए, मैं आपकी क्या सहायता कर सकता हूँ?
+                        </p>
+                    </div>
+                </div>
+
+                <form class="chat-input-area" id="chatForm">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="अपना सवाल यहाँ लिखें..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="btn" id="sendButton">
+                        Send
+                    </button>
+                </form>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 gram nova ai | AI Chat Assistant
+        </footer>
+
+    </main>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

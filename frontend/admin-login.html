@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #eef3f1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .admin-login-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e1eae4;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+        }
+        .admin-logo {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .admin-login-card h1 {
+            text-align: center;
+            color: #087b48;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+        .admin-subtitle {
+            text-align: center;
+            color: #718078;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+        .admin-field {
+            margin-bottom: 18px;
+        }
+        .admin-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #263b30;
+            font-weight: 600;
+        }
+        .admin-field input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce6df;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+        .admin-field input:focus {
+            outline: none;
+            border-color: #087b48;
+        }
+        .admin-login-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            background: #087b48;
+            color: white;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .admin-login-btn:hover {
+            background: #075b38;
+        }
+        .admin-login-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+        #loginMessage {
+            margin-top: 15px;
+            color: #b42318;
+            font-size: 14px;
+            text-align: center;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #087b48;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-login-card">
+    <div class="admin-logo">🌾</div>
+    <h1>GRAM NOVA AI</h1>
+    <p class="admin-subtitle">Administrator Login Portal</p>
+
+    <form id="adminLoginForm">
+        <div class="admin-field">
+            <label for="adminEmail">Admin Email</label>
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Enter admin email"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="admin-field">
+            <label for="adminPassword">Admin Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter admin password"
+                required
+                autocomplete="current-password"
+            >
+        </div>
+
+        <button class="admin-login-btn" id="loginButton" type="submit">
+            Login as Admin
+        </button>
+    </form>
+
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+
+    <a class="back-link" href="index.html">← Back to Dashboard</a>
+</div>
+
+<script>
+const ADMIN_API = "http://127.0.0.1:5000";
+
+document.getElementById("adminLoginForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const button = document.getElementById("loginButton");
+        const message = document.getElementById("loginMessage");
+
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+
+        button.disabled = true;
+        button.textContent = "Checking...";
+        message.textContent = "";
+
+        try {
+            const response = await fetch(ADMIN_API + "/api/admin/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success || !result.token) {
+                throw new Error(result.message || "Login failed.");
+            }
+
+            sessionStorage.setItem("gramNovaAdminToken", result.token);
+
+            window.location.href = "admin.html";
+
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            button.disabled = false;
+            button.textContent = "Login as Admin";
+        }
+    }
+);
+</script>
+
+</body>
+</html>

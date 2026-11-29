@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Information | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .doctor-container {
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .doctor-banner {
+            background: linear-gradient(135deg, #087b48, #12a66a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        .doctor-banner p {
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .doctor-search {
+            width: 100%;
+            padding: 14px;
+            margin: 22px 0;
+            border: 1px solid #dce5df;
+            border-radius: 10px;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .doctor-card, .request-panel {
+            background: white;
+            padding: 22px;
+            border: 1px solid #e5eee8;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .doctor-card h3 {
+            color: #087b48;
+            margin: 10px 0;
+        }
+
+        .doctor-icon {
+            font-size: 35px;
+        }
+
+        .doctor-card p, .request-panel p {
+            color: #718078;
+            line-height: 1.7;
+            margin: 8px 0;
+        }
+
+        .doctor-tag {
+            display: inline-block;
+            background: #e8f6ee;
+            color: #087b48;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .doctor-btn {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .doctor-btn:hover {
+            background: #05643a;
+        }
+
+        .request-panel {
+            margin-top: 25px;
+        }
+
+        .request-panel input,
+        .request-panel select,
+        .request-panel textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            border: 1px solid #dce5df;
+            border-radius: 8px;
+        }
+
+        .notice {
+            background: #fff8e8;
+            padding: 13px;
+            border-radius: 9px;
+            color: #775b18;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        #formMessage {
+            margin-top: 12px;
+            color: #087b48;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">HEALTH SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="../health.html">🏥 Health Services</a>
+            <a href="doctor-information.html" class="active">👨‍⚕️ Doctor Information</a>
+            <a href="emergency-assistance.html">🚑 Emergency Assistance</a>
+            <a href="medicine-awareness.html">💊 Medicine Awareness</a>
+            <a href="vaccination-information.html">💉 Vaccination</a>
+            <a href="government-hospitals.html">🏥 Government Hospitals</a>
+            <a href="government-health-schemes.html">❤️ Health Schemes</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Doctor Information</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content doctor-container">
+
+            <div class="doctor-banner">
+                <h1>👨‍⚕️ Doctor Information Center</h1>
+                <p>
+                    Find information about medical specialists,
+                    understand healthcare services and request
+                    assistance in finding a doctor.
+                </p>
+            </div>
+
+            <h2 style="margin-top:28px;">Available Specializations</h2>
+
+            <input
+                type="text"
+                id="doctorSearch"
+                class="doctor-search"
+                placeholder="Search doctor specialization..."
+            >
+
+            <div class="doctor-grid" id="doctorGrid"></div>
+
+            <div class="request-panel">
+                <h2>Request Doctor Assistance</h2>
+                <p>
+                    Submit a request to your local healthcare provider.
+                    This demo form does not send a real appointment.
+                </p>
+
+                <form id="doctorForm">
+                    <input type="text" id="patientName"
+                        placeholder="Your Name" required>
+
+                    <input type="tel" id="patientPhone"
+                        placeholder="Contact Number" required
+                        pattern="[0-9]{10}" maxlength="10">
+
+                    <select id="specialization" required>
+                        <option value="">Select Specialization</option>
+                        <option>General Physician</option>
+                        <option>Child Specialist</option>
+                        <option>Heart Specialist</option>
+                        <option>Eye Specialist</option>
+                        <option>Women Health Specialist</option>
+                        <option>Dental Specialist</option>
+                    </select>
+
+                    <textarea id="patientMessage"
+                        rows="4"
+                        placeholder="Briefly describe your request"
+                        required></textarea>
+
+                    <button type="submit" class="doctor-btn">
+                        Submit Request
+                    </button>
+                </form>
+
+                <div id="formMessage"></div>
+            </div>
+
+            <div class="notice">
+                <strong>Health Notice:</strong>
+                This page provides general healthcare information,
+                not a medical diagnosis. For urgent medical concerns,
+                contact emergency services or visit a qualified
+                healthcare professional.
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Doctor Information
+        </footer>
+
+    </main>
+</div>
+
+<script>
+const doctors = [
+    {
+        name: "General Physician",
+        icon: "🩺",
+        description: "For general health checkups, fever and common illnesses."
+    },
+    {
+        name: "Child Specialist",
+        icon: "👶",
+        description: "Healthcare guidance for infants and children."
+    },
+    {
+        name: "Heart Specialist",
+        icon: "❤️",
+        description: "Specialist care for heart and cardiovascular conditions."
+    },
+    {
+        name: "Eye Specialist",
+        icon: "👁️",
+        description: "Eye examinations and vision-related healthcare."
+    },
+    {
+        name: "Women Health Specialist",
+        icon: "👩‍⚕️",
+        description: "Healthcare services related to women's health."
+    },
+    {
+        name: "Dental Specialist",
+        icon: "🦷",
+        description: "Dental checkups and oral healthcare."
+    }
+];
+
+const doctorGrid = document.getElementById("doctorGrid");
+const doctorSearch = document.getElementById("doctorSearch");
+
+function displayDoctors(items) {
+    doctorGrid.innerHTML = "";
+
+    if (items.length === 0) {
+        doctorGrid.innerHTML = "<p>No matching specialization found.</p>";
+        return;
+    }
+
+    items.forEach(doctor => {
+        const card = document.createElement("div");
+        card.className = "doctor-card";
+
+        card.innerHTML = `
+            <div class="doctor-icon">${doctor.icon}</div>
+            <span class="doctor-tag">Medical Specialization</span>
+            <h3>${doctor.name}</h3>
+            <p>${doctor.description}</p>
+            <button class="doctor-btn" type="button"
+                data-specialization="${doctor.name}">
+                Request Assistance
+            </button>
+        `;
+
+        doctorGrid.appendChild(card);
+    });
+}
+
+doctorSearch.addEventListener("input", function() {
+    const query = this.value.toLowerCase().trim();
+
+    const filtered = doctors.filter(doctor =>
+        doctor.name.toLowerCase().includes(query) ||
+        doctor.description.toLowerCase().includes(query)
+    );
+
+    displayDoctors(filtered);
+});
+
+doctorGrid.addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-specialization]");
+    if (!button) return;
+
+    document.getElementById("specialization").value =
+        button.dataset.specialization;
+
+    document.getElementById("doctorForm").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+document.getElementById("doctorForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "Demo request completed on this device. No appointment has been booked.";
+
+    this.reset();
+});
+
+displayDoctors(doctors);
+</script>
+
+</body>
+</html>

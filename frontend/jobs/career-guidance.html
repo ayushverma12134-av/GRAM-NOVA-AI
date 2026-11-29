@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .job-container { max-width:1200px; margin:auto; padding:30px 20px; }
+
+        .job-hero {
+            background:linear-gradient(135deg,#087b48,#075b38);
+            color:white; padding:40px; border-radius:18px; margin-bottom:28px;
+        }
+
+        .job-hero h1 { font-size:32px; margin-bottom:12px; }
+        .job-hero p { line-height:1.7; max-width:760px; }
+
+        .job-stats,.job-grid,.job-steps {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:18px;
+            margin-bottom:28px;
+        }
+
+        .stat-card,.job-card,.info-card {
+            background:white;
+            border:1px solid #e7eee9;
+            border-radius:14px;
+            padding:22px;
+            box-shadow:0 4px 14px rgba(0,0,0,.04);
+        }
+
+        .stat-card h2 { color:#087b48; font-size:25px; margin-bottom:6px; }
+
+        .job-section-title {
+            color:#075b38;
+            margin:30px 0 18px;
+            font-size:23px;
+        }
+
+        .job-card h3,.info-card h3 {
+            color:#075b38;
+            margin-bottom:10px;
+        }
+
+        .job-card p,.info-card p {
+            color:#64746a;
+            line-height:1.7;
+            margin-bottom:15px;
+        }
+
+        .job-btn {
+            display:inline-block;
+            background:#087b48;
+            color:white;
+            text-decoration:none;
+            padding:10px 17px;
+            border-radius:8px;
+            font-weight:600;
+        }
+
+        .job-btn:hover { background:#075b38; }
+
+        .step {
+            background:#e9f5ed;
+            padding:20px;
+            border-radius:12px;
+            line-height:1.7;
+        }
+
+        .step strong {
+            display:block;
+            color:#087b48;
+            margin-bottom:8px;
+        }
+
+        .job-notice {
+            background:#fff8e7;
+            border-left:5px solid #e5a000;
+            padding:20px;
+            border-radius:10px;
+            line-height:1.7;
+            margin-top:25px;
+        }
+
+        .back-btn {
+            display:inline-block;
+            margin-top:28px;
+            color:#087b48;
+            text-decoration:none;
+            font-weight:700;
+        }
+
+        @media(max-width:600px) {
+            .job-container { padding:18px 12px; }
+            .job-hero { padding:25px 20px; }
+            .job-hero h1 { font-size:25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="job-container">
+
+    <section class="job-hero">
+        <h1>Career Guidance & Planning</h1>
+        <p>
+            Make informed career decisions with proper planning,
+            skill development and reliable career information.
+            Explore different career paths and prepare for future opportunities.
+        </p>
+    </section>
+
+    <section class="job-stats">
+        <div class="stat-card">
+            <h2>01</h2>
+            <p>Career Planning</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>02</h2>
+            <p>Resume Preparation</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>03</h2>
+            <p>Interview Skills</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>04</h2>
+            <p>Professional Growth</p>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">Explore Career Options</h2>
+
+    <section class="job-grid">
+
+        <div class="job-card">
+            <h3>Government Careers</h3>
+            <p>
+                Explore public-sector career paths, recruitment
+                information and official examination resources.
+            </p>
+            <a class="job-btn" href="government-jobs.html">Explore Details</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Private Sector Careers</h3>
+            <p>
+                Learn about careers in IT, banking, healthcare,
+                business, education and other industries.
+            </p>
+            <a class="job-btn" href="private-jobs.html">Explore Details</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Work From Home</h3>
+            <p>
+                Understand remote work categories and the
+                digital skills required for them.
+            </p>
+            <a class="job-btn" href="work-from-home.html">Explore Details</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Skill Development</h3>
+            <p>
+                Discover training programs and learning resources
+                to improve professional skills.
+            </p>
+            <a class="job-btn" href="skill-training.html">Explore Details</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Internship Opportunities</h3>
+            <p>
+                Gain practical knowledge and explore internship
+                opportunities in different fields.
+            </p>
+            <a class="job-btn" href="internships.html">Explore Details</a>
+        </div>
+
+    </section>
+
+    <h2 class="job-section-title">Resume Building</h2>
+
+    <section class="job-grid">
+        <div class="info-card">
+            <h3>Personal Information</h3>
+            <p>
+                Add appropriate contact details and a professional
+                introduction to your resume.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Education</h3>
+            <p>
+                Mention your qualifications, institutions,
+                relevant courses and academic achievements.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Skills & Projects</h3>
+            <p>
+                Include relevant technical skills, practical projects
+                and certifications.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Experience</h3>
+            <p>
+                Mention internships, volunteering or other
+                relevant professional experience, if available.
+            </p>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">Interview Preparation</h2>
+
+    <section class="job-grid">
+        <div class="info-card">
+            <h3>Communication Skills</h3>
+            <p>
+                Practise explaining your thoughts clearly
+                and answering questions confidently.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Subject Knowledge</h3>
+            <p>
+                Revise the important concepts and skills
+                related to the position.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Company Research</h3>
+            <p>
+                Understand the organization's work,
+                role requirements and professional expectations.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Practice Interviews</h3>
+            <p>
+                Practise common questions and prepare
+                examples from your academic projects.
+            </p>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">Career Planning Process</h2>
+
+    <section class="job-steps">
+
+        <div class="step">
+            <strong>Step 1: Understand Yourself</strong>
+            Identify your interests, strengths and learning goals.
+        </div>
+
+        <div class="step">
+            <strong>Step 2: Explore Career Options</strong>
+            Research different industries and job roles.
+        </div>
+
+        <div class="step">
+            <strong>Step 3: Identify Skill Gaps</strong>
+            Find the knowledge and skills needed for your chosen field.
+        </div>
+
+        <div class="step">
+            <strong>Step 4: Build Experience</strong>
+            Work on academic projects, training and suitable internships.
+        </div>
+
+        <div class="step">
+            <strong>Step 5: Prepare and Apply</strong>
+            Create a resume and apply through appropriate official channels.
+        </div>
+
+    </section>
+
+    <h2 class="job-section-title">Useful Career Resources</h2>
+
+    <section class="job-grid">
+
+        <div class="job-card">
+            <h3>National Career Service</h3>
+            <p>
+                Explore career information, employment services
+                and career guidance resources.
+            </p>
+            <a class="job-btn" href="https://www.ncs.gov.in/"
+               target="_blank" rel="noopener">Visit NCS</a>
+        </div>
+
+        <div class="job-card">
+            <h3>Skill India Digital</h3>
+            <p>
+                Explore skill development and digital learning
+                opportunities.
+            </p>
+            <a class="job-btn" href="https://www.skillindiadigital.gov.in/"
+               target="_blank" rel="noopener">Visit Portal</a>
+        </div>
+
+        <div class="job-card">
+            <h3>SWAYAM</h3>
+            <p>
+                Discover online courses and learning resources
+                for professional development.
+            </p>
+            <a class="job-btn" href="https://swayam.gov.in/"
+               target="_blank" rel="noopener">Explore Courses</a>
+        </div>
+
+    </section>
+
+    <div class="job-notice">
+        <strong>Important Guidance:</strong>
+        Career choices should be based on your interests,
+        qualifications and goals. Verify job and course details
+        through official sources. Avoid guaranteed-job claims
+        and requests for unexplained payments. Protect your
+        personal information and account credentials.
+    </div>
+
+    <a href="../jobs.html" class="back-btn">← Back to Jobs & Careers</a>
+
+</div>
+
+</body>
+</html>

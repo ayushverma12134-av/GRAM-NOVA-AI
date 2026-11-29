@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | GRAM NOVA AI</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .profile-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+
+        h2 {
+            color: #174ea6;
+            margin-bottom: 8px;
+        }
+
+        .profile-description {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccd3df;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #174ea6;
+        }
+
+        input[readonly] {
+            background: #edf1f7;
+            color: #555;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #103b80;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <p class="profile-description">
+        Manage your GRAM NOVA AI account details.
+    </p>
+
+    <label>Full Name</label>
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your full name"
+    >
+
+    <label>Email Address</label>
+    <input
+        type="email"
+        id="email"
+        placeholder="Your registered email"
+        readonly
+    >
+
+    <label>Mobile Number</label>
+    <input
+        type="tel"
+        id="phone"
+        placeholder="Enter mobile number"
+    >
+
+    <label>Village</label>
+    <input
+        type="text"
+        id="village"
+        placeholder="Enter village name"
+    >
+
+    <label>District</label>
+    <input
+        type="text"
+        id="district"
+        placeholder="Enter district"
+    >
+
+    <label>State</label>
+    <input
+        type="text"
+        id="state"
+        placeholder="Enter state"
+    >
+
+    <button type="button" id="saveButton" onclick="saveProfile()">
+        Save Profile
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5000";
+
+const user = JSON.parse(
+    sessionStorage.getItem("gramNovaUser") || "null"
+);
+
+async function loadProfile() {
+
+    const message = document.getElementById("message");
+
+    if (!user || !user.id) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/profile/${user.id}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Profile load failed.");
+        }
+
+        const profile = data.user;
+
+        document.getElementById("name").value =
+            profile.name || "";
+
+        document.getElementById("email").value =
+            profile.email || "";
+
+        document.getElementById("phone").value =
+            profile.phone || "";
+
+        document.getElementById("village").value =
+            profile.village || "";
+
+        document.getElementById("district").value =
+            profile.district || "";
+
+        document.getElementById("state").value =
+            profile.state || "";
+
+        message.textContent = "";
+
+    } catch (error) {
+
+        message.textContent =
+            "Profile load error: " + error.message;
+
+    }
+}
+
+
+async function saveProfile() {
+
+    const message = document.getElementById("message");
+    const button = document.getElementById("saveButton");
+
+    if (!user || !user.id) {
+        message.textContent = "Please login first.";
+        return;
+    }
+
+    const profile = {
+
+        name: document.getElementById("name").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        village: document.getElementById("village").value.trim(),
+
+        district: document.getElementById("district").value.trim(),
+
+        state: document.getElementById("state").value.trim()
+
+    };
+
+    if (!profile.name) {
+        message.textContent = "Please enter your name.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/profile/${user.id}`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(profile)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Profile save failed."
+            );
+        }
+
+        user.name = profile.name;
+
+        sessionStorage.setItem(
+            "gramNovaUser",
+            JSON.stringify(user)
+        );
+
+        message.textContent =
+            "Profile successfully saved!";
+
+    } catch (error) {
+
+        message.textContent =
+            "Save error: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Save Profile";
+
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded", loadProfile);
+</script>
+
+</body>
+</html>

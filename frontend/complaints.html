@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint System | GRAM NOVA AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .complaint-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .complaint-header {
+            margin-bottom: 25px;
+        }
+
+        .complaint-header h1 {
+            color: #087b48;
+            margin-bottom: 8px;
+        }
+
+        .complaint-header p {
+            color: #718078;
+        }
+
+        .complaint-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .complaint-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e1eae4;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .complaint-card h2 {
+            color: #087b48;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .complaint-card .subtitle {
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .complaint-form-group {
+            margin-bottom: 17px;
+        }
+
+        .complaint-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #263b30;
+            margin-bottom: 8px;
+        }
+
+        .complaint-form-group input,
+        .complaint-form-group select,
+        .complaint-form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce6df;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #263b30;
+        }
+
+        .complaint-form-group input:focus,
+        .complaint-form-group select:focus,
+        .complaint-form-group textarea:focus {
+            border-color: #087b48;
+            box-shadow: 0 0 0 2px rgba(8,123,72,0.08);
+        }
+
+        .complaint-form-group textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        .complaint-btn {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 7px;
+            background: #087b48;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .complaint-btn:hover {
+            background: #075b38;
+        }
+
+        .complaint-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .complaint-result {
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 7px;
+            background: #f0f8f3;
+            color: #087b48;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .complaint-result:empty {
+            display: none;
+        }
+
+        .tracking-details {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px solid #e1eae4;
+            border-radius: 8px;
+            background: #fbfdfb;
+        }
+
+        .tracking-details p {
+            margin: 9px 0;
+            color: #34483c;
+            overflow-wrap: anywhere;
+        }
+
+        .tracking-history {
+            margin-top: 20px;
+        }
+
+        .tracking-history h3 {
+            color: #087b48;
+            margin-bottom: 12px;
+        }
+
+        .history-item {
+            border-left: 3px solid #087b48;
+            padding: 10px 13px;
+            margin-bottom: 12px;
+            background: #f5faf6;
+            border-radius: 0 7px 7px 0;
+        }
+
+        .history-item strong {
+            color: #087b48;
+        }
+
+        .history-item p {
+            color: #647269;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #fff3d8;
+            color: #936300;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .complaint-note {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eaf5ee;
+            border-radius: 9px;
+            color: #315b42;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 750px) {
+            .complaint-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .complaint-container {
+                padding: 12px;
+            }
+
+            .complaint-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">🌾</div>
+            <div>
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">🏠 Dashboard</a>
+            <a href="schemes.html">🏛️ Government Schemes</a>
+            <a href="farmer.html">🌱 Farmer Help</a>
+            <a href="health.html">🏥 Health Services</a>
+            <a href="education.html">📚 Education</a>
+            <a href="jobs.html">💼 Jobs & Skills</a>
+            <a href="village.html">🏘️ Village Directory</a>
+            <a href="chat.html">🤖 AI Assistant</a>
+            <a href="complaints.html" class="active">📢 Complaint System</a>
+            <a href="profile.html">👤 Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Complaint Management System</h2>
+                <p>GRAM NOVA AI | Public Grievance Portal</p>
+            </div>
+        </header>
+
+        <section class="complaint-container">
+
+            <div class="complaint-header">
+                <h1>📢 Village Complaint System</h1>
+                <p>
+                    Submit your village-related complaints and track
+                    their progress through GRAM NOVA AI.
+                </p>
+            </div>
+
+            <div class="complaint-grid">
+
+                <!-- COMPLAINT REGISTRATION -->
+
+                <div class="complaint-card">
+
+                    <h2>📝 Register a Complaint</h2>
+
+                    <p class="subtitle">
+                        Fill in the details below to submit your complaint.
+                    </p>
+
+                    <form id="complaintForm">
+
+                        <div class="complaint-form-group">
+                            <label for="complaintName">Your Name</label>
+                            <input
+                                type="text"
+                                id="complaintName"
+                                placeholder="Enter your full name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="complaint-form-group">
+                            <label for="complaintVillage">Village Name</label>
+                            <input
+                                type="text"
+                                id="complaintVillage"
+                                placeholder="Enter village name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="complaint-form-group">
+                            <label for="complaintCategory">Complaint Category</label>
+
+                            <select id="complaintCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Water">Water Supply</option>
+                                <option value="Electricity">Electricity</option>
+                                <option value="Road">Road Problems</option>
+                                <option value="Sanitation">Sanitation</option>
+                                <option value="Education">Education</option>
+                                <option value="Health">Health Services</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="complaint-form-group">
+                            <label for="complaintDescription">
+                                Complaint Description
+                            </label>
+
+                            <textarea
+                                id="complaintDescription"
+                                placeholder="Explain your complaint in detail..."
+                                maxlength="1000"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="complaint-btn"
+                            id="submitComplaintBtn"
+                        >
+                            Submit Complaint
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="complaintResult"
+                        class="complaint-result"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+
+                <!-- COMPLAINT TRACKING -->
+
+                <div class="complaint-card">
+
+                    <h2>🔍 Track Your Complaint</h2>
+
+                    <p class="subtitle">
+                        Enter your Complaint ID to check the latest status.
+                    </p>
+
+                    <form id="trackForm">
+
+                        <div class="complaint-form-group">
+                            <label for="trackComplaintId">
+                                Complaint ID
+                            </label>
+
+                            <input
+                                type="text"
+                                id="trackComplaintId"
+                                placeholder="Example: GNA-1234ABCD"
+                                maxlength="20"
+                                required
+                            >
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="complaint-btn"
+                            id="trackComplaintBtn"
+                        >
+                            Track Complaint
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="trackResult"
+                        class="complaint-result"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <div class="complaint-note">
+                <strong>📌 Important Information</strong>
+                <p>
+                    1. Enter correct details while submitting your complaint.<br>
+                    2. Save your Complaint ID after successful submission.<br>
+                    3. Use the Complaint ID to track your complaint status.<br>
+                    4. Complaint status may be Pending, In Progress, Resolved or Rejected.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const COMPLAINT_API = "http://127.0.0.1:5000";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const complaintForm = document.getElementById("complaintForm");
+    const complaintResult = document.getElementById("complaintResult");
+    const submitButton = document.getElementById("submitComplaintBtn");
+
+    const trackForm = document.getElementById("trackForm");
+    const trackResult = document.getElementById("trackResult");
+    const trackButton = document.getElementById("trackComplaintBtn");
+
+
+    // =====================================
+    // SUBMIT COMPLAINT
+    // =====================================
+
+    complaintForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const complaintData = {
+            name: document.getElementById("complaintName").value.trim(),
+            village: document.getElementById("complaintVillage").value.trim(),
+            category: document.getElementById("complaintCategory").value,
+            description: document.getElementById("complaintDescription").value.trim()
+        };
+
+        if (
+            !complaintData.name ||
+            !complaintData.village ||
+            !complaintData.category ||
+            !complaintData.description
+        ) {
+            complaintResult.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        complaintResult.textContent = "Please wait. Submitting your complaint...";
+
+        try {
+
+            const response = await fetch(
+                COMPLAINT_API + "/api/complaints",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(complaintData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Complaint submission failed.");
+            }
+
+            complaintResult.textContent =
+                "Success! Your Complaint ID is " +
+                result.complaint_id +
+                ". Current Status: " +
+                result.status +
+                ". Please save this ID.";
+
+            document.getElementById("trackComplaintId").value =
+                result.complaint_id;
+
+            complaintForm.reset();
+
+        } catch (error) {
+
+            complaintResult.textContent =
+                "Unable to submit complaint: " + error.message +
+                " Please check whether the Python backend is running.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Complaint";
+
+        }
+
+    });
+
+
+    // =====================================
+    // TRACK COMPLAINT
+    // =====================================
+
+    trackForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const complaintId = document
+            .getElementById("trackComplaintId")
+            .value
+            .trim()
+            .toUpperCase();
+
+        if (!complaintId) {
+            trackResult.textContent = "Please enter your Complaint ID.";
+            return;
+        }
+
+        trackButton.disabled = true;
+        trackButton.textContent = "Checking...";
+        trackResult.textContent = "Checking complaint details...";
+
+        try {
+
+            const response = await fetch(
+                COMPLAINT_API + "/api/complaints/" +
+                encodeURIComponent(complaintId)
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Complaint ID not found.");
+            }
+
+            const complaint = result.complaint;
+
+            trackResult.replaceChildren();
+
+            const details = document.createElement("div");
+            details.className = "tracking-details";
+
+            const fields = [
+                ["Complaint ID", complaint.complaint_id],
+                ["Name", complaint.name],
+                ["Village", complaint.village],
+                ["Category", complaint.category],
+                ["Description", complaint.description],
+                ["Submitted On", complaint.created_at]
+            ];
+
+            fields.forEach(function (field) {
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent = field[0] + ": " + (field[1] || "-");
+                details.appendChild(paragraph);
+
+            });
+
+            const statusLine = document.createElement("p");
+            const statusLabel = document.createElement("strong");
+            statusLabel.textContent = "Current Status: ";
+
+            const statusBadge = document.createElement("span");
+            statusBadge.className = "status-badge";
+            statusBadge.textContent = complaint.status || "Pending";
+
+            statusLine.appendChild(statusLabel);
+            statusLine.appendChild(statusBadge);
+            details.appendChild(statusLine);
+
+            const remark = document.createElement("p");
+            remark.textContent =
+                "Admin Remark: " +
+                (complaint.admin_remark || "No remark available");
+
+            details.appendChild(remark);
+
+            trackResult.appendChild(details);
+
+            const historyContainer = document.createElement("div");
+            historyContainer.className = "tracking-history";
+
+            const historyHeading = document.createElement("h3");
+            historyHeading.textContent = "Complaint Status History";
+
+            historyContainer.appendChild(historyHeading);
+
+            if (complaint.history && complaint.history.length > 0) {
+
+                complaint.history.forEach(function (item) {
+
+                    const historyItem = document.createElement("div");
+                    historyItem.className = "history-item";
+
+                    const status = document.createElement("strong");
+                    status.textContent = item.status;
+
+                    const remarkText = document.createElement("p");
+                    remarkText.textContent = item.remark || "No remark";
+
+                    const dateText = document.createElement("p");
+                    dateText.textContent = item.created_at || "";
+
+                    historyItem.appendChild(status);
+                    historyItem.appendChild(remarkText);
+                    historyItem.appendChild(dateText);
+
+                    historyContainer.appendChild(historyItem);
+
+                });
+
+            } else {
+
+                const emptyHistory = document.createElement("p");
+                emptyHistory.textContent = "No status history available.";
+                historyContainer.appendChild(emptyHistory);
+
+            }
+
+            trackResult.appendChild(historyContainer);
+
+        } catch (error) {
+
+            trackResult.textContent = error.message;
+
+        } finally {
+
+            trackButton.disabled = false;
+            trackButton.textContent = "Track Complaint";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

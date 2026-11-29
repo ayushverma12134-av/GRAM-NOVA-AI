@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internships | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .job-container { max-width:1200px; margin:auto; padding:30px 20px; }
+        .job-hero {
+            background:linear-gradient(135deg,#087b48,#075b38);
+            color:white; padding:40px; border-radius:18px; margin-bottom:28px;
+        }
+        .job-hero h1 { font-size:32px; margin-bottom:12px; }
+        .job-hero p { line-height:1.7; max-width:760px; }
+        .job-stats,.job-grid,.job-steps {
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:18px; margin-bottom:28px;
+        }
+        .stat-card,.job-card,.info-card {
+            background:white; border:1px solid #e7eee9; border-radius:14px;
+            padding:22px; box-shadow:0 4px 14px rgba(0,0,0,.04);
+        }
+        .stat-card h2 { color:#087b48; font-size:25px; margin-bottom:6px; }
+        .job-section-title { color:#075b38; margin:30px 0 18px; font-size:23px; }
+        .job-card h3,.info-card h3 { color:#075b38; margin-bottom:10px; }
+        .job-card p,.info-card p { color:#64746a; line-height:1.7; margin-bottom:15px; }
+        .job-btn {
+            display:inline-block; background:#087b48; color:white;
+            text-decoration:none; padding:10px 17px; border-radius:8px; font-weight:600;
+        }
+        .job-btn:hover { background:#075b38; }
+        .step { background:#e9f5ed; padding:20px; border-radius:12px; line-height:1.7; }
+        .step strong { display:block; color:#087b48; margin-bottom:8px; }
+        .job-notice {
+            background:#fff8e7; border-left:5px solid #e5a000;
+            padding:20px; border-radius:10px; line-height:1.7; margin-top:25px;
+        }
+        .back-btn {
+            display:inline-block; margin-top:28px; color:#087b48;
+            text-decoration:none; font-weight:700;
+        }
+        @media(max-width:600px) {
+            .job-container { padding:18px 12px; }
+            .job-hero { padding:25px 20px; }
+            .job-hero h1 { font-size:25px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="job-container">
+
+    <section class="job-hero">
+        <h1>Internship Opportunities</h1>
+        <p>
+            Internships help students gain practical experience,
+            understand professional work environments and develop
+            industry-related skills. Explore different internship
+            categories and learn how to apply.
+        </p>
+    </section>
+
+    <section class="job-stats">
+        <div class="stat-card"><h2>01</h2><p>Practical Experience</p></div>
+        <div class="stat-card"><h2>02</h2><p>Industry Knowledge</p></div>
+        <div class="stat-card"><h2>03</h2><p>Skill Development</p></div>
+        <div class="stat-card"><h2>04</h2><p>Career Preparation</p></div>
+    </section>
+
+    <h2 class="job-section-title">Internship Categories</h2>
+
+    <section class="job-grid">
+        <div class="job-card">
+            <h3>Technical & IT Internships</h3>
+            <p>
+                Explore opportunities related to programming,
+                web development, software testing, databases
+                and technology projects.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Government Internships</h3>
+            <p>
+                Learn about internship programs offered by
+                government departments and public institutions.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Private Company Internships</h3>
+            <p>
+                Explore learning opportunities in companies
+                across different industries and professional fields.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Online Internships</h3>
+            <p>
+                Discover remote learning and project-based
+                internship opportunities.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Business & Marketing</h3>
+            <p>
+                Learn about business operations, digital marketing,
+                communication and market research.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Research Internships</h3>
+            <p>
+                Explore academic and research-related learning
+                opportunities in different subjects.
+            </p>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">Internship Search Platforms</h2>
+
+    <section class="job-grid">
+        <div class="job-card">
+            <h3>Internshala</h3>
+            <p>
+                Explore internships across technology, education,
+                marketing, design and other fields.
+            </p>
+            <a class="job-btn" href="https://internshala.com/"
+               target="_blank" rel="noopener">Visit Internshala</a>
+        </div>
+
+        <div class="job-card">
+            <h3>AICTE Internship Portal</h3>
+            <p>
+                Explore internship-related opportunities and
+                information through the AICTE platform.
+            </p>
+            <a class="job-btn" href="https://internship.aicte-india.org/"
+               target="_blank" rel="noopener">Visit Portal</a>
+        </div>
+
+        <div class="job-card">
+            <h3>LinkedIn</h3>
+            <p>
+                Search for internships and explore professional
+                opportunities shared by organizations.
+            </p>
+            <a class="job-btn" href="https://www.linkedin.com/jobs/"
+               target="_blank" rel="noopener">Explore Internships</a>
+        </div>
+
+        <div class="job-card">
+            <h3>National Career Service</h3>
+            <p>
+                Explore career information and employment-related
+                services through the government portal.
+            </p>
+            <a class="job-btn" href="https://www.ncs.gov.in/"
+               target="_blank" rel="noopener">Visit NCS</a>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">Benefits of Internships</h2>
+
+    <section class="job-grid">
+        <div class="info-card">
+            <h3>Practical Learning</h3>
+            <p>Apply classroom knowledge to real-world learning tasks.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Professional Skills</h3>
+            <p>Develop teamwork, communication and problem-solving skills.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Project Experience</h3>
+            <p>Build sample projects and understand professional workflows.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Career Awareness</h3>
+            <p>Understand different roles and industries before choosing a career.</p>
+        </div>
+    </section>
+
+    <h2 class="job-section-title">How to Apply for an Internship</h2>
+
+    <section class="job-steps">
+        <div class="step">
+            <strong>Step 1: Choose Your Field</strong>
+            Select an internship related to your education and interests.
+        </div>
+
+        <div class="step">
+            <strong>Step 2: Prepare Your Resume</strong>
+            Include your education, skills and relevant academic projects.
+        </div>
+
+        <div class="step">
+            <strong>Step 3: Search Opportunities</strong>
+            Use trusted platforms and official company websites.
+        </div>
+
+        <div class="step">
+            <strong>Step 4: Check Requirements</strong>
+            Read eligibility, duration, responsibilities and terms.
+        </div>
+
+        <div class="step">
+            <strong>Step 5: Apply and Prepare</strong>
+            Submit your application and prepare for the selection process.
+        </div>
+    </section>
+
+    <div class="job-notice">
+        <strong>Important Notice:</strong>
+        Internship availability, eligibility, duration and stipend vary
+        by organization. Verify every opportunity through official sources.
+        Do not pay unknown recruiters for selection. Never share OTPs,
+        passwords or banking PINs. Check age requirements before applying.
+    </div>
+
+    <a href="../jobs.html" class="back-btn">← Back to Jobs & Careers</a>
+
+</div>
+</body>
+</html>

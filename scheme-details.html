@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scheme Details | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .details-container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #087b48;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .details-header {
+            margin: 25px 0;
+        }
+
+        .details-header h1 {
+            color: #087b48;
+            margin-bottom: 10px;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .details-card h2 {
+            color: #087b48;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .details-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .official-btn {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .status-message {
+            padding: 15px;
+            background: #f2f7f4;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .details-container {
+                margin: 15px auto;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="details-container">
+
+    <a href="government-schemes.html" class="back-link">
+        ← Back to Government Schemes
+    </a>
+
+    <p id="loadingMessage" class="status-message">
+        Loading scheme details...
+    </p>
+
+    <p id="errorMessage" class="status-message" hidden>
+        Unable to load scheme details.
+        <button id="retryButton" type="button">Retry</button>
+    </p>
+
+    <div id="schemeContent" hidden>
+
+        <header class="details-header">
+            <h1 id="schemeTitle"></h1>
+            <p>Government Scheme Information – GRAM NOVA AI</p>
+        </header>
+
+        <section class="details-card">
+            <h2>Scheme Overview</h2>
+            <p id="overview"></p>
+        </section>
+
+        <section class="details-card">
+            <h2>Key Benefits</h2>
+            <p id="benefits"></p>
+        </section>
+
+        <section class="details-card">
+            <h2>Eligibility Criteria</h2>
+            <p id="eligibility"></p>
+            <p>
+                Final eligibility is determined by the official scheme authorities.
+            </p>
+        </section>
+
+        <section class="details-card">
+            <h2>Official Website</h2>
+            <p>
+                Visit the official government portal for verified and updated information.
+            </p>
+
+            <a
+                id="officialLink"
+                class="official-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Official Website →
+            </a>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+    const API_URL = "http://127.0.0.1:5000";
+
+    const loadingMessage = document.getElementById("loadingMessage");
+    const errorMessage = document.getElementById("errorMessage");
+    const schemeContent = document.getElementById("schemeContent");
+    const retryButton = document.getElementById("retryButton");
+
+    async function loadSchemeDetails() {
+
+        loadingMessage.hidden = false;
+        errorMessage.hidden = true;
+        schemeContent.hidden = true;
+
+        const params = new URLSearchParams(window.location.search);
+        const schemeId = params.get("id");
+
+        if (!schemeId || !/^\d+$/.test(schemeId)) {
+            loadingMessage.hidden = true;
+            errorMessage.textContent = "Invalid scheme ID.";
+            errorMessage.hidden = false;
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                API_URL + "/api/schemes/" + encodeURIComponent(schemeId)
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Scheme not found.");
+            }
+
+            const scheme = data.scheme;
+
+            document.getElementById("schemeTitle").textContent =
+                scheme.title;
+
+            document.getElementById("overview").textContent =
+                scheme.description || "Information not available.";
+
+            document.getElementById("benefits").textContent =
+                scheme.benefits || "Please check the official website.";
+
+            document.getElementById("eligibility").textContent =
+                scheme.eligibility || "Please check the official website.";
+
+            const officialLink = document.getElementById("officialLink");
+
+            if (
+                scheme.official_link &&
+                /^https:\/\/[^\s]+$/i.test(scheme.official_link)
+            ) {
+                officialLink.href = scheme.official_link;
+                officialLink.hidden = false;
+            } else {
+                officialLink.hidden = true;
+            }
+
+            document.title = scheme.title + " | GRAM NOVA AI";
+
+            loadingMessage.hidden = true;
+            schemeContent.hidden = false;
+
+        } catch (error) {
+
+            console.error("Scheme Details Error:", error);
+
+            loadingMessage.hidden = true;
+            errorMessage.textContent =
+                error.message || "Unable to load scheme details.";
+
+            errorMessage.hidden = false;
+        }
+    }
+
+    retryButton.addEventListener("click", loadSchemeDetails);
+
+    loadSchemeDetails();
+</script>
+
+</body>
+</html>

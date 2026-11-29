@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Jobs | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .job-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 35px;
+        }
+
+        .job-hero {
+            background: linear-gradient(120deg, #075b38, #0b9560);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-hero h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .job-hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            color: #e4f7eb;
+            font-size: 14px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #ffffff20;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .job-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e7eee9;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card h3 {
+            color: #087b48;
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            color: #7b8980;
+            font-size: 13px;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+        }
+
+        .section-title h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .section-title p {
+            color: #7b8980;
+            font-size: 13px;
+        }
+
+        .recruitment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .recruitment-card {
+            background: white;
+            border: 1px solid #e7eee9;
+            border-radius: 14px;
+            padding: 23px;
+            transition: .25s;
+        }
+
+        .recruitment-card:hover {
+            transform: translateY(-4px);
+            border-color: #087b48;
+            box-shadow: 0 10px 25px #123b2010;
+        }
+
+        .recruitment-icon {
+            width: 48px;
+            height: 48px;
+            background: #e9f5ed;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .recruitment-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .recruitment-card p {
+            font-size: 13px;
+            color: #7b8980;
+            line-height: 1.7;
+            margin-bottom: 13px;
+        }
+
+        .exam-list {
+            background: #f4f8f5;
+            border-radius: 9px;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .job-button {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .job-button:hover {
+            background: #075b38;
+        }
+
+        .process-box {
+            background: white;
+            border: 1px solid #e7eee9;
+            padding: 24px;
+            border-radius: 14px;
+        }
+
+        .process-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .process-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+        }
+
+        .process-number {
+            min-width: 32px;
+            height: 32px;
+            background: #e9f5ed;
+            color: #087b48;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .process-item p {
+            color: #7b8980;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+
+        .notice-box {
+            background: #fff9e9;
+            border: 1px solid #f3e3b7;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .notice-box h3 {
+            color: #805d12;
+            margin-bottom: 10px;
+        }
+
+        .notice-box p {
+            color: #77663e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .bottom-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 700px) {
+            .job-container {
+                padding: 20px 13px;
+            }
+
+            .job-hero {
+                padding: 25px 20px;
+            }
+
+            .job-hero h1 {
+                font-size: 23px;
+            }
+
+            .job-stats,
+            .recruitment-grid,
+            .process-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="job-container">
+
+    <div class="job-hero">
+        <span class="hero-tag">GRAM NOVA AI • CAREER CENTER</span>
+        <h1>Government Job Opportunities</h1>
+        <p>
+            Explore central and state government recruitment information,
+            competitive examinations, official portals and application guidance
+            from one place.
+        </p>
+    </div>
+
+    <div class="job-stats">
+        <div class="stat-card">
+            <h3>Central</h3>
+            <p>Central Government Recruitment</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>State</h3>
+            <p>State Government Opportunities</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Official</h3>
+            <p>Recruitment Portal Information</p>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Explore Government Recruitment</h2>
+        <p>Choose a recruitment category to visit its official website.</p>
+    </div>
+
+    <div class="recruitment-grid">
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">🏛️</div>
+            <h3>SSC Recruitment</h3>
+            <p>
+                Staff Selection Commission conducts examinations
+                for recruitment in various central government departments.
+            </p>
+            <div class="exam-list">
+                <strong>Popular Examinations</strong><br>
+                • SSC CGL<br>
+                • SSC CHSL<br>
+                • SSC MTS<br>
+                • SSC GD
+            </div>
+            <a href="https://ssc.gov.in/" target="_blank" rel="noopener" class="job-button">
+                Official SSC Portal →
+            </a>
+        </div>
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">🚆</div>
+            <h3>Railway Recruitment</h3>
+            <p>
+                Indian Railways offers opportunities in technical
+                and non-technical departments.
+            </p>
+            <div class="exam-list">
+                <strong>Popular Posts</strong><br>
+                • Railway NTPC<br>
+                • Group D<br>
+                • Technician<br>
+                • Assistant Loco Pilot
+            </div>
+            <a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener" class="job-button">
+                Official RRB Portal →
+            </a>
+        </div>
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">⚖️</div>
+            <h3>UPSC Recruitment</h3>
+            <p>
+                Union Public Service Commission conducts examinations
+                for several national-level government services.
+            </p>
+            <div class="exam-list">
+                <strong>Popular Examinations</strong><br>
+                • Civil Services<br>
+                • NDA<br>
+                • CDS
+            </div>
+            <a href="https://upsc.gov.in/" target="_blank" rel="noopener" class="job-button">
+                Official UPSC Portal →
+            </a>
+        </div>
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">🏦</div>
+            <h3>Banking Recruitment</h3>
+            <p>
+                Public sector banks recruit candidates for
+                officer, clerical and other banking positions.
+            </p>
+            <div class="exam-list">
+                <strong>Popular Examinations</strong><br>
+                • IBPS PO<br>
+                • IBPS Clerk<br>
+                • SBI Recruitment
+            </div>
+            <a href="https://www.ibps.in/" target="_blank" rel="noopener" class="job-button">
+                Official IBPS Portal →
+            </a>
+            <br><br>
+            <a href="https://sbi.co.in/web/careers" target="_blank" rel="noopener" class="job-button">
+                SBI Careers →
+            </a>
+        </div>
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">🏢</div>
+            <h3>Uttar Pradesh Government Jobs</h3>
+            <p>
+                Explore recruitment notifications published by
+                different Uttar Pradesh government departments.
+            </p>
+            <div class="exam-list">
+                <strong>Recruitment Authorities</strong><br>
+                • UPPSC<br>
+                • UPSSSC<br>
+                • State Department Recruitment
+            </div>
+            <a href="https://uppsc.up.nic.in/" target="_blank" rel="noopener" class="job-button">
+                UPPSC Portal →
+            </a>
+            <br><br>
+            <a href="https://upsssc.gov.in/" target="_blank" rel="noopener" class="job-button">
+                UPSSSC Portal →
+            </a>
+        </div>
+
+        <div class="recruitment-card">
+            <div class="recruitment-icon">🔎</div>
+            <h3>National Career Service</h3>
+            <p>
+                Explore employment services, job information
+                and career-related resources through the government portal.
+            </p>
+            <div class="exam-list">
+                <strong>Available Resources</strong><br>
+                • Job Search<br>
+                • Career Information<br>
+                • Employment Services
+            </div>
+            <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener" class="job-button">
+                Visit NCS Portal →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h2>How to Apply for Government Jobs</h2>
+        <p>Follow these general steps before submitting an application.</p>
+    </div>
+
+    <div class="process-box">
+        <div class="process-list">
+
+            <div class="process-item">
+                <span class="process-number">1</span>
+                <div>
+                    <strong>Find Recruitment</strong>
+                    <p>Check the official recruitment notification.</p>
+                </div>
+            </div>
+
+            <div class="process-item">
+                <span class="process-number">2</span>
+                <div>
+                    <strong>Check Eligibility</strong>
+                    <p>Read age, education and other eligibility requirements.</p>
+                </div>
+            </div>
+
+            <div class="process-item">
+                <span class="process-number">3</span>
+                <div>
+                    <strong>Prepare Documents</strong>
+                    <p>Keep required educational and identity documents ready.</p>
+                </div>
+            </div>
+
+            <div class="process-item">
+                <span class="process-number">4</span>
+                <div>
+                    <strong>Submit Application</strong>
+                    <p>Apply through the official recruitment website.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="notice-box">
+        <h3>⚠️ Important Recruitment Safety Notice</h3>
+        <p>
+            Always verify recruitment notifications on official government websites.
+            Check eligibility, application dates and fees before applying.
+            Never share your OTP, password or banking PIN with anyone.
+            Avoid agents who promise guaranteed government jobs in exchange for money.
+        </p>
+    </div>
+
+    <div class="bottom-actions">
+        <a href="../jobs.html" class="job-button">← Back to Jobs & Careers</a>
+        <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener" class="btn-outline">
+            National Career Service
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

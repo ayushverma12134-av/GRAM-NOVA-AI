@@ -1,0 +1,836 @@
+
+/* =========================================
+   GRAM NOVA AI - COMPLETE STYLE.CSS
+   Professional Green & White Design
+   ========================================= */
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #087b48;
+    --dark-green: #075b38;
+    --light-green: #e9f5ed;
+    --background: #f4f7f5;
+    --text: #24372c;
+    --muted: #7b8980;
+    --white: #ffffff;
+    --border: #e7eee9;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+input,
+select,
+textarea,
+button {
+    font-size: inherit;
+}
+
+/* =========================================
+   APP LAYOUT
+   ========================================= */
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    flex: 0 0 250px;
+
+    background: var(--white);
+    border-right: 1px solid var(--border);
+
+    padding: 25px 15px;
+
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 100;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 10px 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon,
+.brand-logo {
+    min-width: 35px;
+    font-size: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand h2 {
+    color: var(--green);
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =========================================
+   SIDEBAR MENU
+   Supports old and new HTML class names
+   ========================================= */
+
+.menu-heading {
+    color: #9aa69e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 25px 12px 12px;
+}
+
+/* Navigation containers */
+
+.sidebar-menu,
+.sidebar-nav,
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* Navigation links */
+
+.sidebar-menu a,
+.sidebar-nav a,
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 12px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.4;
+
+    color: #53645a;
+
+    text-decoration: none;
+    white-space: normal;
+
+    transition: 0.2s ease;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active,
+.sidebar-nav a:hover,
+.sidebar-nav a.active,
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--light-green);
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* =========================================
+   MAIN AREA
+   Supports both main-area and main-content
+   ========================================= */
+
+.main-area,
+.main-content {
+    width: calc(100% - 250px);
+    min-width: 0;
+
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    flex: 1;
+}
+
+/* =========================================
+   TOPBAR
+   ========================================= */
+
+.topbar {
+    min-height: 75px;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+
+    padding: 15px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 20px;
+    color: var(--text);
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    background: var(--light-green);
+    color: var(--green);
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+}
+
+/* =========================================
+   PAGE CONTENT
+   ========================================= */
+
+.page-content {
+    width: 100%;
+    padding: 35px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+    color: var(--green);
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   COMMON CARDS
+   ========================================= */
+
+.card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 23px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--green);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 22px;
+
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #123b2010;
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+
+    background: var(--light-green);
+    border-radius: 10px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.btn {
+    display: inline-block;
+
+    background: var(--green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 12px 19px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--dark-green);
+}
+
+.btn-outline {
+    display: inline-block;
+
+    background: var(--white);
+    color: var(--green);
+
+    border: 1px solid var(--green);
+    border-radius: 7px;
+
+    padding: 11px 18px;
+}
+
+.btn-outline:hover {
+    background: var(--light-green);
+}
+
+/* =========================================
+   FORMS
+   ========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    outline: none;
+
+    font-size: 14px;
+    background: var(--white);
+
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #087b4810;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =========================================
+   CHAT
+   ========================================= */
+
+.chat-box {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 22px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+
+    padding: 15px;
+
+    border-top: 1px solid var(--border);
+}
+
+.chat-input-area input {
+    flex: 1;
+
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    min-width: 0;
+}
+
+/* =========================================
+   COMPLAINT SYSTEM
+   ========================================= */
+
+.complaint-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.complaint-container h1 {
+    color: var(--green);
+}
+
+.complaint-container p {
+    color: var(--muted);
+}
+
+/* Complaint cards */
+
+.complaint-container .card,
+.complaint-container .complaint-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 25px;
+}
+
+/* Complaint form */
+
+.complaint-container input,
+.complaint-container select,
+.complaint-container textarea {
+    max-width: 100%;
+}
+
+.complaint-container button {
+    transition: 0.2s ease;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+    text-align: center;
+
+    padding: 20px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   ADMIN DASHBOARD
+   ========================================= */
+
+.admin-container {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.admin-header h1 {
+    color: var(--green);
+    margin-bottom: 6px;
+}
+
+.admin-header p {
+    color: var(--muted);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 20px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.03);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: var(--green);
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+.admin-panel {
+    background: var(--white);
+
+    padding: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.admin-panel h2 {
+    color: var(--green);
+    margin-bottom: 17px;
+}
+
+.admin-toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    margin-bottom: 18px;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+    padding: 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    min-width: 180px;
+}
+
+.refresh-btn {
+    background: var(--green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 11px 17px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+.admin-panel th,
+.admin-panel td {
+    padding: 13px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+
+    vertical-align: top;
+    font-size: 13px;
+}
+
+.admin-panel th {
+    background: #f0f8f3;
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.admin-panel td {
+    color: #34483c;
+}
+
+.status-select,
+.remark-input {
+    width: 150px;
+
+    padding: 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    margin-bottom: 7px;
+}
+
+.remark-input {
+    min-width: 180px;
+}
+
+.save-btn {
+    background: var(--green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 9px 13px;
+}
+
+.admin-logout {
+    padding: 11px 18px;
+
+    border: none;
+    background: #b42318;
+
+    color: var(--white);
+    border-radius: 7px;
+
+    font-weight: 600;
+}
+
+.empty-message {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 20px;
+    }
+
+    .brand h2,
+    .brand p,
+    .brand-text,
+    .menu-heading,
+    .menu-text {
+        display: none;
+    }
+
+    .brand-icon,
+    .brand-logo {
+        font-size: 25px;
+    }
+
+    .sidebar-menu,
+    .sidebar-nav,
+    .sidebar nav {
+        gap: 8px;
+    }
+
+    .sidebar-menu a,
+    .sidebar-nav a,
+    .sidebar nav a {
+        justify-content: center;
+
+        padding: 14px 5px;
+
+        font-size: 0;
+        gap: 0;
+    }
+
+    .main-area,
+    .main-content {
+        width: calc(100% - 70px);
+        margin-left: 70px;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+        min-height: 65px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    .page-content {
+        padding: 20px 13px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complaint-container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .admin-container {
+        padding: 12px;
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-panel {
+        padding: 13px;
+    }
+
+    .admin-toolbar input,
+    .admin-toolbar select {
+        width: 100%;
+    }
+
+    .chat-input-area {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h2 {
+        font-size: 14px;
+    }
+
+}

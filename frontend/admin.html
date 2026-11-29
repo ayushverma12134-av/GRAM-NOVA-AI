@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Complaints | GRAM NOVA AI</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.admin-page { padding: 30px; }
+.admin-heading { color: #087b48; margin-bottom: 8px; }
+.admin-subtitle { color: #7b8980; margin-bottom: 25px; }
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.admin-stat {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e7eee9;
+    border-radius: 10px;
+}
+.admin-stat p { color: #7b8980; }
+.admin-stat h2 { color: #087b48; margin-top: 8px; }
+.admin-table-box {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e7eee9;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.admin-table-box h2 { color: #087b48; margin-bottom: 18px; }
+.admin-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+.admin-table th, .admin-table td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e7eee9;
+    font-size: 13px;
+    vertical-align: top;
+}
+.admin-table th { background: #e9f5ed; color: #087b48; }
+.admin-message { margin-bottom: 15px; color: #087b48; }
+.admin-refresh, .logout-btn {
+    padding: 11px 18px;
+    border: none;
+    background: #087b48;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.logout-btn { background: #b42318; }
+.admin-table select, .admin-table textarea {
+    width: 150px;
+    padding: 8px;
+    border: 1px solid #dce6df;
+    border-radius: 6px;
+    margin-bottom: 7px;
+}
+.admin-table textarea { min-height: 55px; resize: vertical; }
+.update-btn {
+    padding: 8px 12px;
+    background: #087b48;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+@media(max-width:700px) {
+    .admin-page { padding: 15px; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+<div class="app-layout">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-logo">🌾</div>
+        <div>
+            <h2>GRAM NOVA AI</h2>
+            <p>Admin Portal</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="complaints.html">📢 Complaint Portal</a>
+        <a href="admin.html" class="active">📊 Admin Complaints</a>
+        <a href="admin-login.html">🔐 Admin Login</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p>GRAM NOVA AI | Complaint Management</p>
+    </div>
+    <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+</header>
+
+<section class="admin-page">
+
+    <h1 class="admin-heading">Complaint Management</h1>
+    <p class="admin-subtitle">
+        View complaints submitted by villagers and update their status.
+    </p>
+
+    <div class="admin-stats">
+        <div class="admin-stat">
+            <p>Total Complaints</p>
+            <h2 id="total">0</h2>
+        </div>
+        <div class="admin-stat">
+            <p>Pending</p>
+            <h2 id="pending">0</h2>
+        </div>
+        <div class="admin-stat">
+            <p>In Progress</p>
+            <h2 id="progress">0</h2>
+        </div>
+        <div class="admin-stat">
+            <p>Resolved</p>
+            <h2 id="resolved">0</h2>
+        </div>
+    </div>
+
+    <div class="admin-table-box">
+        <h2>All Received Complaints</h2>
+
+        <p class="admin-message" id="message" role="status">
+            Loading complaints...
+        </p>
+
+        <button class="admin-refresh" onclick="loadComplaints()">
+            ↻ Refresh Complaints
+        </button>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>Name</th>
+                    <th>Village</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Current Status</th>
+                    <th>Submitted Date</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody id="complaintList">
+                <tr><td colspan="8">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+</main>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000";
+
+function getAdminToken() {
+    return sessionStorage.getItem("gramNovaAdminToken");
+}
+
+function logoutAdmin() {
+    sessionStorage.removeItem("gramNovaAdminToken");
+    window.location.href = "admin-login.html";
+}
+
+async function loadComplaints() {
+    const message = document.getElementById("message");
+    const list = document.getElementById("complaintList");
+    const token = getAdminToken();
+
+    if (!token) {
+        message.textContent = "Admin login required. Redirecting...";
+        window.location.href = "admin-login.html";
+        return;
+    }
+
+    message.textContent = "Loading complaints...";
+    list.replaceChildren();
+
+    try {
+        const response = await fetch(API + "/api/admin/complaints", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("gramNovaAdminToken");
+            window.location.href = "admin-login.html";
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load complaints.");
+        }
+
+        const complaints = data.complaints || [];
+        const stats = data.stats || {};
+
+        document.getElementById("total").textContent = stats.total || 0;
+        document.getElementById("pending").textContent = stats.pending || 0;
+        document.getElementById("progress").textContent = stats.in_progress || 0;
+        document.getElementById("resolved").textContent = stats.resolved || 0;
+
+        if (complaints.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 8;
+            cell.textContent = "No complaints received yet.";
+            row.appendChild(cell);
+            list.appendChild(row);
+        }
+
+        complaints.forEach(item => {
+            const row = document.createElement("tr");
+
+            const values = [
+                item.complaint_id,
+                item.name,
+                item.village,
+                item.category,
+                item.description,
+                item.status,
+                item.created_at
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "-";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+
+            const statusSelect = document.createElement("select");
+
+            ["Pending", "In Progress", "Resolved", "Rejected"].forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                statusSelect.appendChild(option);
+            });
+
+            statusSelect.value = item.status || "Pending";
+
+            const remarkInput = document.createElement("textarea");
+            remarkInput.maxLength = 1000;
+            remarkInput.placeholder = "Write admin remark...";
+            remarkInput.value = item.admin_remark || "";
+
+            const updateButton = document.createElement("button");
+            updateButton.className = "update-btn";
+            updateButton.textContent = "Save Update";
+
+            updateButton.addEventListener("click", async () => {
+                updateButton.disabled = true;
+                updateButton.textContent = "Saving...";
+
+                try {
+                    const updateResponse = await fetch(
+                        API + "/api/admin/complaints/" +
+                        encodeURIComponent(item.complaint_id),
+                        {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": "Bearer " + getAdminToken()
+                            },
+                            body: JSON.stringify({
+                                status: statusSelect.value,
+                                admin_remark: remarkInput.value.trim()
+                            })
+                        }
+                    );
+
+                    const updateData = await updateResponse.json();
+
+                    if (updateResponse.status === 401) {
+                        sessionStorage.removeItem("gramNovaAdminToken");
+                        window.location.href = "admin-login.html";
+                        return;
+                    }
+
+                    if (!updateResponse.ok || !updateData.success) {
+                        throw new Error(updateData.message || "Update failed.");
+                    }
+
+                    message.textContent =
+                        "Complaint " + item.complaint_id + " updated successfully.";
+
+                    await loadComplaints();
+
+                } catch (error) {
+                    message.textContent = error.message;
+                    updateButton.disabled = false;
+                    updateButton.textContent = "Save Update";
+                }
+            });
+
+            actionCell.appendChild(statusSelect);
+            actionCell.appendChild(remarkInput);
+            actionCell.appendChild(updateButton);
+            row.appendChild(actionCell);
+
+            list.appendChild(row);
+        });
+
+        message.textContent =
+            "Complaints loaded successfully. Total: " + complaints.length;
+
+    } catch (error) {
+        message.textContent = error.message;
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 8;
+        cell.textContent = error.message;
+        row.appendChild(cell);
+        list.appendChild(row);
+    }
+}
+
+loadComplaints();
+</script>
+
+</body>
+</html>

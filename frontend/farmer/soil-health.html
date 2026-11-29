@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Health Guidance | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #087b48, #19a66a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero h2 { margin-bottom: 12px; }
+        .hero p { line-height: 1.8; }
+
+        .section-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #e5eee8;
+        }
+
+        .section-card h3 {
+            color: #087b48;
+            margin-bottom: 13px;
+        }
+
+        .section-card p,
+        .section-card li {
+            color: #65736b;
+            line-height: 1.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .info-card {
+            background: #f3faf5;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e1eee5;
+        }
+
+        .info-card h4 {
+            color: #087b48;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover { background: #05643a; }
+
+        .note {
+            background: #fff8e8;
+            border-left: 4px solid #e4a72c;
+            padding: 16px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="../index.html">
+                <span>🏠</span>
+                <span class="menu-text">Dashboard</span>
+            </a>
+            <a href="../chat.html">
+                <span>🤖</span>
+                <span class="menu-text">AI Chat</span>
+            </a>
+            <a href="../complaints.html">
+                <span>📝</span>
+                <span class="menu-text">Complaints</span>
+            </a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/government-schemes.html">
+                <span>🏛️</span>
+                <span class="menu-text">Government Schemes</span>
+            </a>
+            <a href="../farmer.html" class="active">
+                <span>🌱</span>
+                <span class="menu-text">Farmer Help</span>
+            </a>
+            <a href="../health.html">
+                <span>🏥</span>
+                <span class="menu-text">Health Services</span>
+            </a>
+            <a href="../education.html">
+                <span>📚</span>
+                <span class="menu-text">Education</span>
+            </a>
+            <a href="../jobs.html">
+                <span>💼</span>
+                <span class="menu-text">Jobs & Careers</span>
+            </a>
+            <a href="../village.html">
+                <span>📍</span>
+                <span class="menu-text">Village Directory</span>
+            </a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/profile.html">
+                <span>👤</span>
+                <span class="menu-text">My Profile</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Soil Health Guidance</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="details-container">
+
+                <a href="../farmer.html" class="back-link">
+                    ← Back to Farmer Help
+                </a>
+
+                <div class="hero">
+                    <h2>🌱 Soil Health Guidance Center</h2>
+                    <p>
+                        Understand soil quality, soil testing,
+                        soil nutrients and sustainable soil
+                        management practices for better farming.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>About Soil Health</h3>
+                    <p>
+                        Soil health refers to the ability of soil
+                        to support plant growth and maintain
+                        environmental quality. Healthy soil provides
+                        nutrients, water and a suitable environment
+                        for crop roots.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Major Soil Types in India</h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <h4>Black Soil</h4>
+                            <p>
+                                Commonly found in parts of central
+                                and western India. It is known for
+                                its moisture-retaining capacity.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Alluvial Soil</h4>
+                            <p>
+                                Found in many river plains.
+                                It supports several agricultural
+                                crops.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Red Soil</h4>
+                            <p>
+                                Found in different parts of India.
+                                Its properties vary by location.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Laterite Soil</h4>
+                            <p>
+                                Found in areas with high rainfall.
+                                Its fertility varies depending
+                                on local conditions.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Why Is Soil Testing Important?</h3>
+                    <ul>
+                        <li>Helps understand soil nutrient levels.</li>
+                        <li>Identifies soil pH and other properties.</li>
+                        <li>Supports balanced fertilizer planning.</li>
+                        <li>Helps identify possible nutrient deficiencies.</li>
+                        <li>Supports better soil management decisions.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card">
+                    <h3>Important Soil Nutrients</h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <h4>Nitrogen (N)</h4>
+                            <p>
+                                Supports leaf growth and overall
+                                plant development.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Phosphorus (P)</h4>
+                            <p>
+                                Plays an important role in root
+                                development and energy transfer.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Potassium (K)</h4>
+                            <p>
+                                Supports plant functions and
+                                helps plants manage environmental stress.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Micronutrients</h4>
+                            <p>
+                                Nutrients such as zinc, iron and boron
+                                are needed by plants in smaller amounts.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Good Soil Management Practices</h3>
+                    <ul>
+                        <li>Get soil tested at a recognised soil testing laboratory.</li>
+                        <li>Use fertilizers according to soil test recommendations.</li>
+                        <li>Add suitable organic matter when recommended.</li>
+                        <li>Practise crop rotation where appropriate.</li>
+                        <li>Prevent soil erosion through suitable land management.</li>
+                        <li>Avoid unnecessary fertilizer application.</li>
+                        <li>Maintain proper irrigation and drainage.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card">
+                    <h3>Soil Health Card Scheme</h3>
+                    <p>
+                        The Soil Health Card Scheme provides farmers
+                        with information about soil nutrient status
+                        and recommendations for nutrient management.
+                    </p>
+
+                    <p>
+                        <a href="https://soilhealth.dac.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit Official Soil Health Portal
+                        </a>
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Useful Agricultural Resources</h3>
+                    <p>
+                        <a href="https://icar.org.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Indian Council of Agricultural Research (ICAR)
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://agriwelfare.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Ministry of Agriculture and Farmers Welfare
+                        </a>
+                    </p>
+                </div>
+
+                <div class="section-card note">
+                    <h3>Important Note</h3>
+                    <p>
+                        Soil nutrient requirements differ by crop,
+                        location and soil condition. Always use
+                        recommendations from a soil testing laboratory
+                        or local agricultural expert before applying
+                        fertilizers or soil treatments.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Soil Health Guidance
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

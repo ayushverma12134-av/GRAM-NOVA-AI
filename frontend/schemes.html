@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes | gram nova ai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>gram nova ai</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="chat.html"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+        <nav class="sidebar-menu">
+            <a href="schemes.html" class="active"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="farmer.html"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="village.html"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+        <nav class="sidebar-menu">
+            <a href="profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Government Schemes</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>🏛️ Government Schemes</h1>
+                <p>केंद्र और राज्य सरकार की योजनाओं की जानकारी एक जगह पाएँ।</p>
+            </div>
+
+            <div class="card" style="margin-bottom:25px;">
+                <h3>योजना खोजें</h3>
+
+                <div class="form-group" style="margin-top:18px;">
+                    <input type="search" id="schemeSearch"
+                        placeholder="योजना का नाम खोजें...">
+                </div>
+
+                <p style="font-size:12px; color:#7b8980;">
+                    उदाहरण: किसान, आवास, पेंशन, छात्रवृत्ति
+                </p>
+            </div>
+
+            <div class="page-heading">
+                <h2>लोकप्रिय सरकारी योजनाएँ</h2>
+                <p>इन योजनाओं की आधिकारिक जानकारी देखें।</p>
+            </div>
+
+            <div class="grid" id="schemeList">
+
+                <article class="service-card">
+                    <div class="service-icon">🌾</div>
+                    <h3>PM-KISAN</h3>
+                    <p>पात्र किसान परिवारों के लिए आय सहायता योजना।</p>
+                    <a class="btn" href="https://pmkisan.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Official Website →
+                    </a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>PM Awas Yojana</h3>
+                    <p>पात्र परिवारों के लिए आवास सहायता की जानकारी।</p>
+                    <a class="btn" href="https://pmaymis.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Official Website →
+                    </a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Ayushman Bharat</h3>
+                    <p>पात्र लाभार्थियों के लिए स्वास्थ्य कवरेज की जानकारी।</p>
+                    <a class="btn" href="https://pmjay.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Official Website →
+                    </a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">👩</div>
+                    <h3>Sukanya Samriddhi</h3>
+                    <p>बेटियों के भविष्य के लिए बचत योजना।</p>
+                    <a class="btn" href="https://www.indiapost.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Official Website →
+                    </a>
+                </article>
+
+            </div>
+
+            <div class="card" style="margin-top:25px;">
+                <h3>जरूरी सूचना</h3>
+                <p style="color:#7b8980; line-height:1.8; font-size:13px;">
+                    योजनाओं की पात्रता, लाभ और आवेदन प्रक्रिया समय के
+                    साथ बदल सकती है। आवेदन करने से पहले संबंधित सरकारी
+                    वेबसाइट पर नवीनतम जानकारी अवश्य जाँचें।
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 gram nova ai | Government Schemes
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const searchBox = document.getElementById("schemeSearch");
+    const schemeCards = document.querySelectorAll("#schemeList .service-card");
+
+    searchBox.addEventListener("input", function () {
+        const searchText = this.value.toLowerCase();
+
+        schemeCards.forEach(function (card) {
+            const content = card.textContent.toLowerCase();
+            card.style.display = content.includes(searchText) ? "" : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

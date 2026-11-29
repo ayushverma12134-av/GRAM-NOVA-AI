@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Directory | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .village-intro {
+            background: linear-gradient(135deg,#087b48,#075b38);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .village-intro h1 { margin-bottom: 12px; }
+        .village-intro p { line-height: 1.7; }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .directory-card {
+            background: white;
+            border: 1px solid #e7eee9;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.04);
+        }
+
+        .directory-icon { font-size: 32px; margin-bottom: 12px; }
+
+        .directory-card h3 {
+            color: #075b38;
+            margin-bottom: 10px;
+        }
+
+        .directory-card p {
+            color: #7b8980;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .directory-btn {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .directory-btn:hover { background: #075b38; }
+
+        .detail-panel {
+            display: none;
+            background: #e9f5ed;
+            border-left: 5px solid #087b48;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .detail-panel h3 {
+            color: #075b38;
+            margin-bottom: 10px;
+        }
+
+        .directory-form { margin-top: 28px; }
+
+        .directory-form input,
+        .directory-form select,
+        .directory-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce6df;
+            border-radius: 8px;
+            margin-top: 8px;
+            font: inherit;
+        }
+
+        .directory-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .preview-box,
+        .result-box {
+            display: none;
+            background: #e9f5ed;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            margin-top: 28px;
+            color: #075b38;
+        }
+
+        .facility-result {
+            background: white;
+            border: 1px solid #dce6df;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .facility-result h4 {
+            color: #075b38;
+            margin-bottom: 8px;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .status-success {
+            display: block;
+            background: #e9f5ed;
+            color: #075b38;
+        }
+
+        .status-error {
+            display: block;
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .muted-text {
+            color: #7b8980;
+            line-height: 1.7;
+        }
+
+        @media(max-width:600px) {
+            .village-intro { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="chat.html"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+        <nav class="sidebar-menu">
+            <a href="schemes.html"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="farmer.html"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="village.html" class="active"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+        <nav class="sidebar-menu">
+            <a href="profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Village Directory</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="village-intro">
+                <h1>📍 Village Directory & Development</h1>
+                <p>
+                    Search village facilities, find approved public information
+                    and contribute local facility details.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>About Village Directory</h3>
+                <p class="muted-text" style="margin-top:10px;">
+                    Find approved information about Panchayat offices,
+                    schools, hospitals, banks, roads, water supply and
+                    other village facilities.
+                </p>
+            </div>
+
+            <h2 class="section-heading">Village Facilities</h2>
+            <p class="muted-text" style="margin-top:8px;">
+                Select a category to understand what information is available.
+            </p>
+
+            <div class="directory-grid">
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏛️</div>
+                    <h3>Gram Panchayat</h3>
+                    <p>Village administration and local governance.</p>
+                    <button class="directory-btn" onclick="showDetails('panchayat')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏫</div>
+                    <h3>Schools & Colleges</h3>
+                    <p>Educational institutions and learning facilities.</p>
+                    <button class="directory-btn" onclick="showDetails('schools')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏥</div>
+                    <h3>Hospitals & Health</h3>
+                    <p>Hospitals and public health facilities.</p>
+                    <button class="directory-btn" onclick="showDetails('hospitals')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏦</div>
+                    <h3>Banks & ATMs</h3>
+                    <p>Bank branches and financial services.</p>
+                    <button class="directory-btn" onclick="showDetails('banks')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🚰</div>
+                    <h3>Water Facilities</h3>
+                    <p>Public drinking water and supply systems.</p>
+                    <button class="directory-btn" onclick="showDetails('water')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🚌</div>
+                    <h3>Transport</h3>
+                    <p>Bus services and transport connectivity.</p>
+                    <button class="directory-btn" onclick="showDetails('transport')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🛣️</div>
+                    <h3>Roads & Connectivity</h3>
+                    <p>Village roads and connectivity information.</p>
+                    <button class="directory-btn" onclick="showDetails('roads')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">💡</div>
+                    <h3>Electricity</h3>
+                    <p>Electricity and public lighting information.</p>
+                    <button class="directory-btn" onclick="showDetails('electricity')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏞️</div>
+                    <h3>Public Facilities</h3>
+                    <p>Community centres and shared facilities.</p>
+                    <button class="directory-btn" onclick="showDetails('public')">View Details</button>
+                </div>
+
+                <div class="directory-card">
+                    <div class="directory-icon">🏗️</div>
+                    <h3>Development Projects</h3>
+                    <p>Village development and infrastructure projects.</p>
+                    <button class="directory-btn" onclick="showDetails('projects')">View Details</button>
+                </div>
+
+            </div>
+
+            <div class="detail-panel" id="detailPanel">
+                <h3 id="detailTitle"></h3>
+                <p id="detailDescription"></p>
+                <button class="directory-btn" onclick="closeDetails()">Close Details</button>
+            </div>
+
+            <!-- VILLAGE SEARCH -->
+
+            <div class="card directory-form">
+                <h2>🔎 Search Your Village Information</h2>
+                <p class="muted-text" style="margin-top:8px;">
+                    Enter your village, district and state to find approved facility records.
+                </p>
+
+                <form id="searchForm">
+
+                    <div class="form-group">
+                        <label for="searchVillage">Village Name</label>
+                        <input type="text" id="searchVillage" maxlength="150" required placeholder="Enter village name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="searchDistrict">District</label>
+                        <input type="text" id="searchDistrict" maxlength="150" required placeholder="Enter district">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="searchState">State</label>
+                        <input type="text" id="searchState" maxlength="150" required placeholder="Enter state">
+                    </div>
+
+                    <button type="submit" class="directory-btn" id="searchButton">
+                        Search Village
+                    </button>
+                </form>
+
+                <div class="result-box" id="searchResults" aria-live="polite"></div>
+            </div>
+
+            <!-- USER FACILITY SUBMISSION -->
+
+            <div class="card directory-form">
+                <h2>➕ Submit Village Facility Information</h2>
+
+                <p class="muted-text" style="margin-top:8px;">
+                    Share a facility's details. Your submission will remain pending
+                    until an administrator verifies it.
+                </p>
+
+                <form id="submitForm">
+
+                    <div class="form-group">
+                        <label for="submitVillage">Village Name *</label>
+                        <input type="text" id="submitVillage" maxlength="150" required placeholder="Enter village name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submitDistrict">District *</label>
+                        <input type="text" id="submitDistrict" maxlength="150" required placeholder="Enter district">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submitState">State *</label>
+                        <input type="text" id="submitState" maxlength="150" required placeholder="Enter state">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityCategory">Facility Category *</label>
+                        <select id="facilityCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Gram Panchayat">Gram Panchayat</option>
+                            <option value="Schools & Colleges">Schools & Colleges</option>
+                            <option value="Hospitals & Health">Hospitals & Health</option>
+                            <option value="Banks & ATMs">Banks & ATMs</option>
+                            <option value="Water Facilities">Water Facilities</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Roads & Connectivity">Roads & Connectivity</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Public Facilities">Public Facilities</option>
+                            <option value="Development Projects">Development Projects</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityName">Facility Name *</label>
+                        <input type="text" id="facilityName" maxlength="150" required placeholder="Enter actual facility name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityDescription">Description</label>
+                        <textarea id="facilityDescription" maxlength="1000" placeholder="Enter facility details"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityAddress">Address</label>
+                        <input type="text" id="facilityAddress" maxlength="1000" placeholder="Enter facility address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilityContact">Contact Information</label>
+                        <input type="text" id="facilityContact" maxlength="100" placeholder="Optional contact information">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="facilitySource">Information Source</label>
+                        <input type="text" id="facilitySource" maxlength="1000" placeholder="How do you know this information?">
+                    </div>
+
+                    <button type="submit" class="directory-btn" id="submitButton">
+                        Submit for Verification
+                    </button>
+
+                </form>
+
+                <div class="status-message" id="submitMessage" aria-live="polite"></div>
+            </div>
+
+            <div class="card" style="margin-top:25px;">
+                <h3>Important Information</h3>
+                <p class="muted-text" style="margin-top:10px;">
+                    Only administrator-approved records are shown in search results.
+                    User submissions are not verified automatically. Confirm important
+                    details directly with the relevant public institution.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Village Directory
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const API_URL = "http://127.0.0.1:5000";
+
+    const directoryDetails = {
+        panchayat: {
+            title: "Gram Panchayat Information",
+            description: "Search approved records for Panchayat office names, addresses and local governance facilities."
+        },
+        schools: {
+            title: "Schools & Colleges Information",
+            description: "Search approved names and addresses of schools, colleges and other educational institutions."
+        },
+        hospitals: {
+            title: "Hospitals & Health Facilities",
+            description: "Search approved records of hospitals, Primary Health Centres and other health facilities."
+        },
+        banks: {
+            title: "Banks & ATM Information",
+            description: "Search approved bank branches and ATM information. Confirm operating hours directly with the bank."
+        },
+        water: {
+            title: "Water Facilities",
+            description: "Search approved records about drinking water supply and public water facilities."
+        },
+        transport: {
+            title: "Transport Information",
+            description: "Search approved records about public transport and connectivity."
+        },
+        roads: {
+            title: "Roads & Connectivity",
+            description: "Search approved records about roads and public infrastructure."
+        },
+        electricity: {
+            title: "Electricity Information",
+            description: "Search approved records about electricity services and public lighting."
+        },
+        public: {
+            title: "Public Facilities",
+            description: "Search approved records about community centres and other shared facilities."
+        },
+        projects: {
+            title: "Village Development Projects",
+            description: "Search approved records about village development projects."
+        }
+    };
+
+    function showDetails(category) {
+        const item = directoryDetails[category];
+        if (!item) return;
+
+        document.getElementById("detailTitle").textContent = item.title;
+        document.getElementById("detailDescription").textContent = item.description;
+
+        const panel = document.getElementById("detailPanel");
+        panel.style.display = "block";
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function closeDetails() {
+        document.getElementById("detailPanel").style.display = "none";
+    }
+
+    // =====================================
+    // SEARCH APPROVED VILLAGE INFORMATION
+    // =====================================
+
+    document.getElementById("searchForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const village = document.getElementById("searchVillage").value.trim();
+        const district = document.getElementById("searchDistrict").value.trim();
+        const state = document.getElementById("searchState").value.trim();
+
+        const resultsBox = document.getElementById("searchResults");
+        const button = document.getElementById("searchButton");
+
+        resultsBox.style.display = "block";
+        resultsBox.textContent = "Searching village information...";
+        button.disabled = true;
+
+        try {
+            const params = new URLSearchParams({ village, district, state });
+
+            const response = await fetch(
+                `${API_URL}/api/village-directory?${params.toString()}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Search failed.");
+            }
+
+            resultsBox.innerHTML = "";
+
+            const heading = document.createElement("h3");
+            heading.textContent = `${data.village.village_name}, ${data.village.district}, ${data.village.state}`;
+            resultsBox.appendChild(heading);
+
+            const count = document.createElement("p");
+            count.textContent = `${data.count} approved facility record(s) found.`;
+            resultsBox.appendChild(count);
+
+            if (data.facilities.length === 0) {
+                const message = document.createElement("p");
+                message.style.marginTop = "12px";
+                message.textContent = "No approved facility information is available for this village yet. You can submit facility information using the form below.";
+                resultsBox.appendChild(message);
+            }
+
+            data.facilities.forEach(function(item) {
+                const card = document.createElement("div");
+                card.className = "facility-result";
+
+                const title = document.createElement("h4");
+                title.textContent = item.facility_name;
+                card.appendChild(title);
+
+                const category = document.createElement("p");
+                category.textContent = "Category: " + item.category;
+                card.appendChild(category);
+
+                if (item.description) {
+                    const description = document.createElement("p");
+                    description.textContent = item.description;
+                    card.appendChild(description);
+                }
+
+                if (item.address) {
+                    const address = document.createElement("p");
+                    address.textContent = "Address: " + item.address;
+                    card.appendChild(address);
+                }
+
+                if (item.contact) {
+                    const contact = document.createElement("p");
+                    contact.textContent = "Contact: " + item.contact;
+                    card.appendChild(contact);
+                }
+
+                const source = document.createElement("p");
+                source.style.fontSize = "12px";
+                source.style.color = "#64746a";
+                source.textContent = item.source
+                    ? "Submitted source: " + item.source
+                    : "Source details not provided.";
+                card.appendChild(source);
+
+                resultsBox.appendChild(card);
+            });
+
+        } catch (error) {
+            resultsBox.textContent = "Village search failed: " + error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+
+    // =====================================
+    // SUBMIT NEW FACILITY INFORMATION
+    // =====================================
+
+    document.getElementById("submitForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const button = document.getElementById("submitButton");
+        const messageBox = document.getElementById("submitMessage");
+
+        const payload = {
+            village_name: document.getElementById("submitVillage").value.trim(),
+            district: document.getElementById("submitDistrict").value.trim(),
+            state: document.getElementById("submitState").value.trim(),
+            category: document.getElementById("facilityCategory").value,
+            facility_name: document.getElementById("facilityName").value.trim(),
+            description: document.getElementById("facilityDescription").value.trim(),
+            address: document.getElementById("facilityAddress").value.trim(),
+            contact: document.getElementById("facilityContact").value.trim(),
+            source: document.getElementById("facilitySource").value.trim()
+        };
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        messageBox.className = "status-message";
+        messageBox.style.display = "block";
+        messageBox.textContent = "Sending your information...";
+
+        try {
+            const response = await fetch(`${API_URL}/api/village-directory`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Submission failed.");
+            }
+
+            messageBox.className = "status-message status-success";
+            messageBox.textContent =
+                "Information submitted successfully! Submission ID: " +
+                data.submission_id +
+                ". Status: Pending. Admin verification is required before it appears in public search.";
+
+            document.getElementById("submitForm").reset();
+
+        } catch (error) {
+            messageBox.className = "status-message status-error";
+            messageBox.textContent = "Submission failed: " + error.message;
+        } finally {
+            button.disabled = false;
+            button.textContent = "Submit for Verification";
+        }
+    });
+</script>
+
+</body>
+</html>

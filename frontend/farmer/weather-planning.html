@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Planning | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #087b48, #19a66a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero p { line-height: 1.8; }
+
+        .section-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #e5eee8;
+        }
+
+        .section-card h3 {
+            color: #087b48;
+            margin-bottom: 13px;
+        }
+
+        .section-card p,
+        .section-card li {
+            color: #65736b;
+            line-height: 1.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .info-card {
+            background: #f3faf5;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e1eee5;
+        }
+
+        .info-card h4 {
+            color: #087b48;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .note {
+            background: #fff8e8;
+            border-left: 4px solid #e4a72c;
+            padding: 16px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="../index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="../chat.html"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="../complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/government-schemes.html"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="../farmer.html" class="active"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="../health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="../education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="../jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="../village.html"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Weather Planning</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="details-container">
+
+                <a href="../farmer.html" class="back-link">
+                    ← Back to Farmer Help
+                </a>
+
+                <div class="hero">
+                    <h2>🌦️ Weather Planning for Farmers</h2>
+                    <p>
+                        Understand how weather conditions affect
+                        farming activities and learn to plan
+                        irrigation, sowing, harvesting and crop care.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Why Weather Information Matters</h3>
+                    <p>
+                        Weather conditions influence crop growth,
+                        soil moisture, irrigation requirements,
+                        pest activity and harvesting schedules.
+                        Regular weather updates help farmers
+                        make informed agricultural decisions.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Important Weather Factors</h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <h4>Rainfall</h4>
+                            <p>
+                                Rainfall information helps farmers
+                                plan sowing, irrigation and
+                                field activities.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Temperature</h4>
+                            <p>
+                                Very high or low temperatures
+                                can affect crop growth and
+                                development.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Humidity</h4>
+                            <p>
+                                Humidity can influence plant
+                                water loss and the development
+                                of some crop diseases.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Wind</h4>
+                            <p>
+                                Strong winds may affect crops
+                                and make certain field operations
+                                unsafe.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Seasonal Farming Planning</h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <h4>Kharif Season</h4>
+                            <p>
+                                Generally associated with the
+                                monsoon period. Farmers should
+                                monitor rainfall, drainage and
+                                field moisture.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Rabi Season</h4>
+                            <p>
+                                Generally associated with winter
+                                cultivation. Temperature and
+                                irrigation planning are important.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Zaid Season</h4>
+                            <p>
+                                A short season between Rabi
+                                and Kharif. Water availability
+                                and heat management are important.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Weather-Based Farming Practices</h3>
+
+                    <ul>
+                        <li>Check local weather forecasts before sowing.</li>
+                        <li>Plan irrigation according to rainfall and soil moisture.</li>
+                        <li>Check drainage arrangements before heavy rainfall.</li>
+                        <li>Monitor crops during extreme heat or cold.</li>
+                        <li>Consider weather conditions before harvesting.</li>
+                        <li>Avoid field operations during unsafe weather conditions.</li>
+                        <li>Follow official weather warnings and local advisories.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card">
+                    <h3>Weather Alerts and Precautions</h3>
+
+                    <p>
+                        Farmers should pay attention to official
+                        warnings about heavy rainfall, thunderstorms,
+                        heat waves, cold waves and strong winds.
+                    </p>
+
+                    <p>
+                        Follow local administration and agricultural
+                        department instructions during severe weather.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Official Weather Resources</h3>
+
+                    <p>
+                        <a href="https://mausam.imd.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            India Meteorological Department (IMD)
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://agromet.imd.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            IMD Agromet Advisory Services
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://mkisan.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            mKisan Farmer Services
+                        </a>
+                    </p>
+                </div>
+
+                <div class="section-card note">
+                    <h3>Important Note</h3>
+                    <p>
+                        Weather forecasts are estimates and may
+                        change. Check the latest district-level
+                        advisory from IMD and follow local
+                        agricultural department guidance before
+                        making important farming decisions.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Weather Planning
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Services | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .health-intro {
+            background: linear-gradient(135deg, #087b48, #12a66a);
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .health-intro h2 { margin-bottom: 10px; }
+        .health-intro p { line-height: 1.7; }
+
+        .health-search {
+            width: 100%;
+            max-width: 500px;
+            padding: 13px 16px;
+            border: 1px solid #dce5df;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            margin: 15px 0 22px;
+        }
+
+        .health-search:focus { border-color: #087b48; }
+
+        .health-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .health-service-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #e5eee8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .health-service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+        }
+
+        .health-service-icon {
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        .health-service-card h3 {
+            color: #087b48;
+            margin-bottom: 10px;
+        }
+
+        .health-service-card p {
+            color: #718078;
+            line-height: 1.7;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .health-category {
+            display: inline-block;
+            background: #e8f6ee;
+            color: #087b48;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .health-details-link {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 15px;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .health-details-link:hover { background: #05643a; }
+
+        .health-status {
+            padding: 18px;
+            background: white;
+            border-radius: 12px;
+            color: #65736b;
+            margin: 15px 0;
+        }
+
+        .health-panel {
+            margin-top: 25px;
+            padding: 24px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e5eee8;
+        }
+
+        .health-panel p {
+            color: #718078;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+
+        .health-panel a {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .health-panel a:hover { background: #05643a; }
+        .health-emergency { border-left: 4px solid #d9534f; }
+        .health-error { color: #b42318; }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">
+                <span>🏠</span>
+                <span class="menu-text">Dashboard</span>
+            </a>
+
+            <a href="chat.html">
+                <span>🤖</span>
+                <span class="menu-text">AI Chat</span>
+            </a>
+
+            <a href="complaints.html">
+                <span>📝</span>
+                <span class="menu-text">Complaints</span>
+            </a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="pages/government-schemes.html">
+                <span>🏛️</span>
+                <span class="menu-text">Government Schemes</span>
+            </a>
+
+            <a href="farmer.html">
+                <span>🌱</span>
+                <span class="menu-text">Farmer Help</span>
+            </a>
+
+            <a href="health.html" class="active">
+                <span>🏥</span>
+                <span class="menu-text">Health Services</span>
+            </a>
+
+            <a href="education.html">
+                <span>📚</span>
+                <span class="menu-text">Education</span>
+            </a>
+
+            <a href="jobs.html">
+                <span>💼</span>
+                <span class="menu-text">Jobs & Careers</span>
+            </a>
+
+            <a href="village.html">
+                <span>📍</span>
+                <span class="menu-text">Village Directory</span>
+            </a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="pages/profile.html">
+                <span>👤</span>
+                <span class="menu-text">My Profile</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Health Services</h2>
+
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>🏥 Health Services Center</h1>
+                <p>
+                    Healthcare information and public health resources
+                    for village communities.
+                </p>
+            </div>
+
+            <div class="health-intro">
+                <h2>Welcome to Health Assistance</h2>
+                <p>
+                    GRAM NOVA AI provides general health awareness,
+                    vaccination information, emergency contact details,
+                    government healthcare scheme information and
+                    public health resources.
+                </p>
+            </div>
+
+            <div class="page-heading">
+                <h2>Available Health Services</h2>
+                <p>
+                    Explore health information and support services.
+                    Select a service to view its details.
+                </p>
+            </div>
+
+            <input
+                type="text"
+                id="healthSearch"
+                class="health-search"
+                placeholder="Search health services..."
+            >
+
+            <div id="healthServices" class="health-services">
+                <div class="health-status">
+                    Loading health services...
+                </div>
+            </div>
+
+            <div class="health-panel health-emergency">
+                <h3>🚑 Emergency Helpline Numbers</h3>
+
+                <p><strong>112:</strong> National Emergency Response Support</p>
+                <p><strong>108:</strong> Ambulance service in supported areas</p>
+
+                <p>
+                    In a medical emergency, contact the appropriate
+                    emergency service immediately.
+                </p>
+
+                <a href="/frontend/health/emergency-assistance.html">
+                    View Emergency Assistance →
+                </a>
+            </div>
+
+            <div class="health-panel">
+                <h3>🏛️ Government Health Schemes</h3>
+
+                <p>
+                    Explore government health programmes and check
+                    eligibility through official government information.
+                </p>
+
+                <a href="/frontend/health/government-health-schemes.html">
+                    Explore Health Schemes →
+                </a>
+            </div>
+
+            <div class="health-panel">
+                <h3>Official Health Portal</h3>
+
+                <p>
+                    Visit the Ministry of Health and Family Welfare
+                    website for official health-related information.
+                </p>
+
+                <a
+                    href="https://mohfw.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visit Health Ministry Website →
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Health Services
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5000";
+
+const healthServices = document.getElementById("healthServices");
+const healthSearch = document.getElementById("healthSearch");
+
+const healthIcons = {
+    "Doctor Information": "👨‍⚕️",
+    "Emergency Assistance": "🚑",
+    "Medicine Awareness": "💊",
+    "Vaccination Information": "💉",
+    "Government Hospitals": "🏥",
+    "Government Health Schemes": "❤️"
+};
+
+/*
+  IMPORTANT:
+  These paths assume Live Server is serving the project root,
+  and your files are inside frontend/health/.
+*/
+
+const healthLinks = {
+    "Doctor Information": "/frontend/health/doctor-information.html",
+    "Emergency Assistance": "/frontend/health/emergency-assistance.html",
+    "Medicine Awareness": "/frontend/health/medicine-awareness.html",
+    "Vaccination Information": "/frontend/health/vaccination-information.html",
+    "Government Hospitals": "/frontend/health/government-hospitals.html",
+    "Government Health Schemes": "/frontend/health/government-health-schemes.html"
+};
+
+let allHealthServices = [];
+
+async function loadHealthServices() {
+
+    healthServices.innerHTML = `
+        <div class="health-status">
+            Loading health services...
+        </div>
+    `;
+
+    try {
+        const response = await fetch(API_URL + "/api/health");
+
+        if (!response.ok) {
+            throw new Error("Health API is not available.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Unable to load health services.");
+        }
+
+        allHealthServices = data.services || [];
+        displayHealthServices(allHealthServices);
+
+    } catch (error) {
+        console.error("Health Services Error:", error);
+
+        healthServices.innerHTML = `
+            <div class="health-status health-error">
+                Health services are not connected yet.
+                Please check that the Python backend is running.
+            </div>
+        `;
+    }
+}
+
+function displayHealthServices(services) {
+
+    healthServices.innerHTML = "";
+
+    if (services.length === 0) {
+        healthServices.innerHTML = `
+            <div class="health-status">
+                No matching health services found.
+            </div>
+        `;
+        return;
+    }
+
+    services.forEach(service => {
+
+        const card = document.createElement("div");
+        card.className = "health-service-card";
+
+        const iconElement = document.createElement("div");
+        iconElement.className = "health-service-icon";
+        iconElement.textContent = healthIcons[service.title] || "🏥";
+
+        const categoryElement = document.createElement("span");
+        categoryElement.className = "health-category";
+        categoryElement.textContent = service.category || "Healthcare";
+
+        const titleElement = document.createElement("h3");
+        titleElement.textContent = service.title;
+
+        const descriptionElement = document.createElement("p");
+        descriptionElement.textContent = service.description;
+
+        const detailsLink = document.createElement("a");
+        detailsLink.className = "health-details-link";
+        detailsLink.textContent = "View Details →";
+
+        const detailPage = healthLinks[service.title];
+
+        if (detailPage) {
+            detailsLink.href = detailPage;
+        } else {
+            detailsLink.href = "#";
+            detailsLink.addEventListener("click", function(event) {
+                event.preventDefault();
+                alert("Detail page is not available for this service yet.");
+            });
+        }
+
+        card.appendChild(iconElement);
+        card.appendChild(categoryElement);
+        card.appendChild(titleElement);
+        card.appendChild(descriptionElement);
+        card.appendChild(detailsLink);
+
+        healthServices.appendChild(card);
+    });
+}
+
+healthSearch.addEventListener("input", function () {
+
+    const searchText = this.value.toLowerCase().trim();
+
+    const filteredServices = allHealthServices.filter(service => {
+
+        const title = (service.title || "").toLowerCase();
+        const category = (service.category || "").toLowerCase();
+        const description = (service.description || "").toLowerCase();
+
+        return (
+            title.includes(searchText) ||
+            category.includes(searchText) ||
+            description.includes(searchText)
+        );
+    });
+
+    displayHealthServices(filteredServices);
+});
+
+document.addEventListener("DOMContentLoaded", loadHealthServices);
+</script>
+
+</body>
+</html>

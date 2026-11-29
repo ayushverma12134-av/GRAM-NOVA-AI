@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi and Market Information | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #087b48, #19a66a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero p { line-height: 1.8; }
+
+        .section-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #e5eee8;
+        }
+
+        .section-card h3 {
+            color: #087b48;
+            margin-bottom: 13px;
+        }
+
+        .section-card p,
+        .section-card li {
+            color: #65736b;
+            line-height: 1.8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .info-card {
+            background: #f3faf5;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e1eee5;
+        }
+
+        .info-card h4 {
+            color: #087b48;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .note {
+            background: #fff8e8;
+            border-left: 4px solid #e4a72c;
+            padding: 16px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="../index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="../chat.html"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="../complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/government-schemes.html"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="../farmer.html" class="active"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="../health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="../education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="../jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="../village.html"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="../pages/profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Mandi and Market Information</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="details-container">
+
+                <a href="../farmer.html" class="back-link">
+                    ← Back to Farmer Help
+                </a>
+
+                <div class="hero">
+                    <h2>📊 Mandi and Market Information</h2>
+                    <p>
+                        Learn how agricultural mandis work,
+                        understand market prices, explore
+                        e-NAM and make informed selling decisions.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>What Is an Agricultural Mandi?</h3>
+                    <p>
+                        An agricultural mandi is a marketplace
+                        where farmers and traders buy and sell
+                        agricultural produce. Mandis help connect
+                        farmers with buyers and support the
+                        marketing of crops.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Important Market Information</h3>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <h4>Market Price</h4>
+                            <p>
+                                The price at which a particular
+                                crop is traded in a market.
+                                It can change frequently.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>MSP</h4>
+                            <p>
+                                Minimum Support Price is announced
+                                by the Government of India for
+                                specified agricultural crops.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Arrival Quantity</h4>
+                            <p>
+                                The quantity of agricultural
+                                produce brought to a market
+                                during a given period.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>Market Demand</h4>
+                            <p>
+                                Buyer demand can influence
+                                the prices and trading activity
+                                of agricultural commodities.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3>Before Selling Your Crop</h3>
+
+                    <ul>
+                        <li>Check prices in nearby regulated markets.</li>
+                        <li>Compare prices across available markets.</li>
+                        <li>Check crop quality and grading requirements.</li>
+                        <li>Understand transport and market charges.</li>
+                        <li>Keep required sale and identity documents ready.</li>
+                        <li>Confirm weighing and payment details.</li>
+                        <li>Keep a record of the sale transaction.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card">
+                    <h3>Understanding e-NAM</h3>
+
+                    <p>
+                        e-NAM (National Agriculture Market) is
+                        an online trading platform that connects
+                        agricultural markets across India.
+                        It aims to support transparent trading
+                        and better market access for farmers.
+                    </p>
+
+                    <p>
+                        <a href="https://enam.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit Official e-NAM Portal
+                        </a>
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Where to Check Mandi Prices</h3>
+
+                    <p>
+                        <a href="https://agmarknet.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            AGMARKNET - Agricultural Market Information
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://enam.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            National Agriculture Market (e-NAM)
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://agriwelfare.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Ministry of Agriculture and Farmers Welfare
+                        </a>
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3>Documents and Records</h3>
+
+                    <ul>
+                        <li>Farmer identity documents, as required by the market.</li>
+                        <li>Bank account details for applicable digital payments.</li>
+                        <li>Land or crop-related records, where required.</li>
+                        <li>Sale receipt and transaction details.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card note">
+                    <h3>Important Note</h3>
+                    <p>
+                        Market prices vary by location, crop quality,
+                        demand and date. Online prices are indicative
+                        and may not be the final sale price.
+                        Confirm current rates, fees and rules with
+                        the relevant mandi before selling your produce.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Mandi and Market Information
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

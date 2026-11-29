@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Assistance | GRAM NOVA AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .farmer-intro {
+            background: linear-gradient(135deg, #087b48, #12a66a);
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .farmer-intro h2 { margin-bottom: 10px; }
+        .farmer-intro p { line-height: 1.7; opacity: 0.95; }
+
+        .farmer-search {
+            width: 100%;
+            max-width: 500px;
+            padding: 13px 16px;
+            border: 1px solid #dce5df;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            margin: 15px 0 22px;
+        }
+
+        .farmer-search:focus { border-color: #087b48; }
+
+        .farmer-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .farmer-service-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #e5eee8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .farmer-service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+        }
+
+        .farmer-service-icon {
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        .farmer-service-card h3 {
+            color: #087b48;
+            margin-bottom: 10px;
+        }
+
+        .farmer-service-card p {
+            color: #718078;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .service-category {
+            display: inline-block;
+            background: #e8f6ee;
+            color: #087b48;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .farmer-details-btn {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .farmer-details-btn:hover {
+            background: #05643a;
+        }
+
+        .farmer-status {
+            padding: 18px;
+            background: white;
+            border-radius: 12px;
+            color: #65736b;
+            margin: 15px 0;
+        }
+
+        .farmer-portal {
+            margin-top: 25px;
+            padding: 24px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e5eee8;
+        }
+
+        .farmer-portal p {
+            color: #718078;
+            line-height: 1.7;
+            margin: 10px 0 16px;
+        }
+
+        .farmer-portal a {
+            display: inline-block;
+            background: #087b48;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+        }
+
+        .farmer-portal a:hover { background: #05643a; }
+        .farmer-error { color: #b42318; }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-text">
+                <h2>GRAM NOVA AI</h2>
+                <p>Smart Village Assistant</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>🏠</span><span class="menu-text">Dashboard</span></a>
+            <a href="chat.html"><span>🤖</span><span class="menu-text">AI Chat</span></a>
+            <a href="complaints.html"><span>📝</span><span class="menu-text">Complaints</span></a>
+        </nav>
+
+        <p class="menu-heading">VILLAGE SERVICES</p>
+
+        <nav class="sidebar-menu">
+            <a href="pages/government-schemes.html"><span>🏛️</span><span class="menu-text">Government Schemes</span></a>
+            <a href="farmer.html" class="active"><span>🌱</span><span class="menu-text">Farmer Help</span></a>
+            <a href="health.html"><span>🏥</span><span class="menu-text">Health Services</span></a>
+            <a href="education.html"><span>📚</span><span class="menu-text">Education</span></a>
+            <a href="jobs.html"><span>💼</span><span class="menu-text">Jobs & Careers</span></a>
+            <a href="village.html"><span>📍</span><span class="menu-text">Village Directory</span></a>
+        </nav>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <nav class="sidebar-menu">
+            <a href="pages/profile.html"><span>👤</span><span class="menu-text">My Profile</span></a>
+        </nav>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h2>Farmer Assistance</h2>
+            <div class="topbar-right">
+                <span>🔔</span>
+                <div class="user-avatar">U</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>🌱 Farmer Assistance Center</h1>
+                <p>Agriculture information and support services for farmers.</p>
+            </div>
+
+            <div class="farmer-intro">
+                <h2>Welcome to Farmer Assistance</h2>
+                <p>
+                    GRAM NOVA AI provides useful agricultural information
+                    about crops, soil health, pest awareness, weather planning,
+                    agricultural markets and government schemes.
+                </p>
+            </div>
+
+            <div class="page-heading">
+                <h2>Available Agriculture Services</h2>
+                <p>Explore the available services for your farming needs.</p>
+            </div>
+
+            <input
+                type="text"
+                id="farmerSearch"
+                class="farmer-search"
+                placeholder="Search agriculture services..."
+            >
+
+            <div id="farmerServices" class="farmer-services">
+                <div class="farmer-status">
+                    Loading farmer assistance services...
+                </div>
+            </div>
+
+            <div class="farmer-portal">
+                <h3>Government Agriculture Portal</h3>
+                <p>
+                    Visit the official Ministry of Agriculture and Farmers
+                    Welfare portal for government agriculture information.
+                </p>
+                <a href="https://agriwelfare.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit Agriculture Portal →
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 GRAM NOVA AI | Farmer Assistance
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+const API_URL = "http://127.0.0.1:5000";
+
+const farmerServices = document.getElementById("farmerServices");
+const farmerSearch = document.getElementById("farmerSearch");
+
+const serviceIcons = {
+    "Crop Information": "🌾",
+    "Soil Health Guidance": "🧪",
+    "Pest and Disease Awareness": "🐛",
+    "Weather Planning": "🌦️",
+    "Mandi and Market Information": "💰",
+    "Agriculture Government Schemes": "🏛️"
+};
+
+// Each service has its own details page.
+const serviceLinks = {
+    "Crop Information": "farmer/crop-information.html",
+    "Soil Health Guidance": "farmer/soil-health.html",
+    "Pest and Disease Awareness": "farmer/pest-disease.html",
+    "Weather Planning": "farmer/weather-planning.html",
+    "Mandi and Market Information": "farmer/mandi-market.html",
+    "Agriculture Government Schemes": "farmer/agriculture-schemes.html"
+};
+
+let allFarmerServices = [];
+
+// LOAD SERVICES FROM DATABASE
+async function loadFarmerServices() {
+
+    farmerServices.innerHTML = `
+        <div class="farmer-status">
+            Loading farmer assistance services...
+        </div>
+    `;
+
+    try {
+        const response = await fetch(API_URL + "/api/farmer-help");
+
+        if (!response.ok) {
+            throw new Error("Server returned an error.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Unable to load services.");
+        }
+
+        allFarmerServices = data.services || [];
+        displayFarmerServices(allFarmerServices);
+
+    } catch (error) {
+
+        console.error("Farmer Assistance Error:", error);
+
+        farmerServices.innerHTML = `
+            <div class="farmer-status farmer-error">
+                Unable to connect to GRAM NOVA AI server.
+                Please check whether the Python backend is running.
+                <br><br>
+                <button onclick="loadFarmerServices()">Try Again</button>
+            </div>
+        `;
+    }
+}
+
+// DISPLAY SERVICES
+function displayFarmerServices(services) {
+
+    farmerServices.innerHTML = "";
+
+    if (services.length === 0) {
+        farmerServices.innerHTML = `
+            <div class="farmer-status">
+                No matching agriculture services found.
+            </div>
+        `;
+        return;
+    }
+
+    services.forEach(service => {
+
+        const card = document.createElement("div");
+        card.className = "farmer-service-card";
+
+        const iconElement = document.createElement("div");
+        iconElement.className = "farmer-service-icon";
+        iconElement.textContent = serviceIcons[service.title] || "🌱";
+
+        const categoryElement = document.createElement("span");
+        categoryElement.className = "service-category";
+        categoryElement.textContent = service.category || "Agriculture";
+
+        const titleElement = document.createElement("h3");
+        titleElement.textContent = service.title;
+
+        const descriptionElement = document.createElement("p");
+        descriptionElement.textContent = service.description;
+
+        card.appendChild(iconElement);
+        card.appendChild(categoryElement);
+        card.appendChild(titleElement);
+        card.appendChild(descriptionElement);
+
+        // Add View Details button when a matching page exists.
+        const detailsLink = serviceLinks[service.title];
+
+        if (detailsLink) {
+            const button = document.createElement("a");
+            button.className = "farmer-details-btn";
+            button.href = detailsLink;
+            button.textContent = "View Details →";
+            card.appendChild(button);
+        }
+
+        farmerServices.appendChild(card);
+    });
+}
+
+// SEARCH SERVICES
+farmerSearch.addEventListener("input", function () {
+
+    const searchText = this.value.toLowerCase().trim();
+
+    const filteredServices = allFarmerServices.filter(service => {
+
+        const title = (service.title || "").toLowerCase();
+        const category = (service.category || "").toLowerCase();
+        const description = (service.description || "").toLowerCase();
+
+        return (
+            title.includes(searchText) ||
+            category.includes(searchText) ||
+            description.includes(searchText)
+        );
+    });
+
+    displayFarmerServices(filteredServices);
+});
+
+// INITIALIZE PAGE
+document.addEventListener("DOMContentLoaded", loadFarmerServices);
+
+</script>
+
+</body>
+</html>
